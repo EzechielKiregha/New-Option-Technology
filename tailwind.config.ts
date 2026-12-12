@@ -20,7 +20,7 @@ const config: Config = {
         paper: "#fafafa",
         line: "#e4e4e7",
         ring: "hsl(240 5.9% 10%)",
-        pink: {
+        amber: {
           50: "#FFF1F5",
           100: "#FFE0E9",
           200: "#FFC4D4",
@@ -36,7 +36,7 @@ const config: Config = {
       },
       boxShadow: {
         soft: "0 24px 80px rgba(9, 9, 11, 0.08)",
-        pink: "0 4px 20px rgba(236, 72, 153, 0.16)",
+        amber: "0 4px 20px rgba(212, 175, 55, 0.16)",
       },
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },

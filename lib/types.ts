@@ -10,6 +10,7 @@ export type Product = {
   stock: number;
   sku: string;
   images: string[];
+  videoUrl?: string | null;
   categoryId: string;
   category?: Category;
   createdAt: string;

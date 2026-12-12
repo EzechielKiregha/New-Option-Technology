@@ -3,7 +3,7 @@ export function money(value: unknown): string {
   return new Intl.NumberFormat("fr-FR", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  }).format(num) + " $";
+  }).format(num) + " RWF";
 }
 
 export function moneyRaw(value: unknown): string {

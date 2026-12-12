@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
     // Fire-and-forget welcome email
     if (data.email) {
       render(WelcomeEmail({ userName: data.name }))
-        .then((html) => sendEmail(data.email!, "Bienvenue chez KYENIA SPORTS SHOP", html))
+        .then((html) => sendEmail(data.email!, "Bienvenue chez NEW OPTION TECH", html))
         .catch((err) => console.error("[EMAIL] Welcome email error:", err));
     }
 

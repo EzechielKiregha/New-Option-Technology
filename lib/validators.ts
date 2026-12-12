@@ -9,6 +9,7 @@ export const productSchema = z.object({
   stock: z.coerce.number().int().nonnegative(),
   sku: z.string().min(2),
   images: z.array(z.string().url()),
+  videoUrl: z.string().url().optional().or(z.literal("")),
   categoryId: z.string().min(1)
 });
 

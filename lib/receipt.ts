@@ -28,18 +28,18 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   // ─── Header ──────────────────────────────────────────────────
   doc.setFontSize(22);
   doc.setFont("helvetica", "bold");
-  doc.setTextColor(236, 72, 153);
-  doc.text("KYENIA SPORTS SHOP", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.setTextColor(212, 175, 55);
+  doc.text("NEW OPTION TECH", PAGE_WIDTH / 2, y, { align: "center" });
   y += 8;
 
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
   doc.setTextColor(100, 100, 100);
-  doc.text("Habillement Mixte — Style • Élégance • Qualité", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.text("Smartphones & accessoires | TCB Building, Nyarugenge, Kigali", PAGE_WIDTH / 2, y, { align: "center" });
   y += 12;
 
   // Gold divider
-  doc.setDrawColor(236, 72, 153);
+  doc.setDrawColor(212, 175, 55);
   doc.line(MARGIN, y, PAGE_WIDTH - MARGIN, y);
   doc.setTextColor(0, 0, 0);
   y += 8;
@@ -80,13 +80,13 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
       return [
         item.name,
         String(item.quantity),
-        typeof item.price === "string" ? item.price : `${item.price.toFixed(2)} $`,
-        `${lineTotal.toFixed(2)} $`,
+        typeof item.price === "string" ? item.price : `${item.price.toFixed(2)} RWF`,
+        `${lineTotal.toFixed(2)} RWF`,
       ];
     }),
     headStyles: {
       fillColor: [30, 30, 30],
-      textColor: [236, 72, 153],
+      textColor: [212, 175, 55],
       fontStyle: "bold",
       fontSize: 9,
     },
@@ -113,7 +113,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
 
   if (input.discount && input.discount > 0) {
     doc.setTextColor(220, 38, 38);
-    doc.text(`Remise : -${input.discount.toFixed(2)} $`, summaryX, y, { align: "right" });
+    doc.text(`Remise : -${input.discount.toFixed(2)} RWF`, summaryX, y, { align: "right" });
     doc.setTextColor(0, 0, 0);
     y += 6;
   }
@@ -134,11 +134,11 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   y += 6;
   doc.setFontSize(8);
   doc.setTextColor(120, 120, 120);
-  doc.text("KYENIA SPORTS SHOP — Habillement Mixte", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.text("NEW OPTION TECH — Smartphones & accessories", PAGE_WIDTH / 2, y, { align: "center" });
   y += 5;
-  doc.text("KYENIA SPORTS SHOP  |  +250 792 893 751", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.text("NEW OPTION TECH  |  +250 788 790 756", PAGE_WIDTH / 2, y, { align: "center" });
   y += 8;
-  doc.setDrawColor(236, 72, 153);
+  doc.setDrawColor(212, 175, 55);
   doc.line(MARGIN + 20, y, PAGE_WIDTH - MARGIN - 20, y);
   y += 6;
   doc.setFontSize(7);
@@ -165,9 +165,9 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
       .replace(/[^a-zA-Z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
       .toUpperCase();
-  const receiptFilename = `KYENIA-SPORTS-SHOP-${safeFilenamePart(input.customerName || "CLIENT")}-${safeFilenamePart(input.number)}.pdf`;
+  const receiptFilename = `NEW-OPTION-TECH-${safeFilenamePart(input.customerName || "CLIENT")}-${safeFilenamePart(input.number)}.pdf`;
 
-  const blob = await put(`Bora/receipts/${receiptFilename}`, pdfBuffer, {
+  const blob = await put(`NewOptionTech/receipts/${receiptFilename}`, pdfBuffer, {
     access: "public",
     token: blobToken,
     ...(blobStoreId ? { storeId: blobStoreId } : {}),

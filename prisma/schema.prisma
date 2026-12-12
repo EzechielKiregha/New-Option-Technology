@@ -66,6 +66,7 @@ model Product {
   stock              Int                 @default(0)
   sku                String              @unique
   images             String[]
+  videoUrl           String?
   categoryId         String
   category           Category            @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   orderItems         OrderItem[]

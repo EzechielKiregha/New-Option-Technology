@@ -174,14 +174,14 @@ export default function PosPage() {
               {items.map((item) => (
                 <div
                   key={item.productId}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-pink-200 bg-pink-50/70 p-3 shadow-sm shadow-pink-900/[0.03] dark:border-pink-900/60 dark:bg-pink-950/20"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-3 shadow-sm shadow-amber-900/[0.03] dark:border-amber-900/60 dark:bg-amber-950/20"
                 >
                   {item.image ? (
                     <div className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800">
                       <Image src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
                     </div>
                   ) : (
-                    <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-pink-50 text-pink-400 dark:bg-pink-950/30"><Package className="size-5" /></div>
+                    <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-400 dark:bg-amber-950/30"><Package className="size-5" /></div>
                   )}
                   <div className="min-w-0 w-0 flex-1 overflow-hidden">
                     <p title={item.name} className="block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium">{item.name}</p>
@@ -230,7 +230,7 @@ export default function PosPage() {
             {/* Discount */}
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-500">
-                Remise ($)
+                Remise (RWF)
               </label>
               <Input
                 type="number"
@@ -340,7 +340,7 @@ export default function PosPage() {
                 {sale.receiptUrl && sale.receiptUrl.startsWith("http") ? (
                   <a
                     href={sale.receiptUrl}
-                    download={"KYENIA-SPORTS-SHOP-" + (sale.customerName || "CLIENT").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toUpperCase() + "-" + sale.saleNumber + ".pdf"}
+                    download={"NEW-OPTION-TECH-" + (sale.customerName || "CLIENT").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toUpperCase() + "-" + sale.saleNumber + ".pdf"}
                     className="shrink-0 inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                   >
                     <Download className="size-3" />
@@ -356,7 +356,7 @@ export default function PosPage() {
                       });
                     }}
                     disabled={generateReceipt.isPending}
-                    className="shrink-0 inline-flex items-center gap-1 rounded-md border border-pink-400/50 px-2 py-1 text-[10px] font-medium text-pink-600 hover:bg-pink-50 dark:text-pink-400 dark:hover:bg-pink-950/20 transition-colors"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-md border border-amber-400/50 px-2 py-1 text-[10px] font-medium text-amber-600 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/20 transition-colors"
                   >
                     {generateReceipt.isPending ? (
                       <Loader2 className="size-3 animate-spin" />
@@ -461,8 +461,8 @@ export default function PosPage() {
                         className={`group relative cursor-pointer select-none overflow-hidden p-0 transition-all duration-200 ${
                           outOfStock
                             ? "cursor-not-allowed opacity-50"
-                            : "hover:-translate-y-0.5 hover:border-pink-300 hover:shadow-lg hover:shadow-pink-500/[0.08] active:scale-[0.98]"
-                        } ${inCart ? "ring-2 ring-pink-600 border-pink-500 bg-pink-50 shadow-lg shadow-pink-500/10 dark:bg-pink-950/40" : ""}`}
+                            : "hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-lg hover:shadow-amber-500/[0.08] active:scale-[0.98]"
+                        } ${inCart ? "ring-2 ring-amber-600 border-amber-500 bg-amber-50 shadow-lg shadow-amber-500/10 dark:bg-amber-950/40" : ""}`}
                         onClick={() => {
                           if (outOfStock) return;
                           addItem({
@@ -475,12 +475,12 @@ export default function PosPage() {
                       >
                         <div className="relative">
                           <ProductImageCarousel images={product.images} alt={product.name} className="aspect-[4/3]" sizes="(max-width: 1024px) 50vw, 25vw" />
-                          {inCart && <Badge className="absolute right-3 top-3 z-10 bg-pink-600 text-white">{inCart.quantity}×</Badge>}
+                          {inCart && <Badge className="absolute right-3 top-3 z-10 bg-amber-600 text-white">{inCart.quantity}×</Badge>}
                           {outOfStock && <Badge variant="destructive" className="absolute left-3 top-3 z-10">Rupture</Badge>}
                         </div>
                         <div className="p-4">
                           <p className="truncate font-medium">{product.name}</p>
-                          <p className="mt-1 text-lg font-bold text-pink-700 dark:text-pink-300">{money(product.price)}</p>
+                          <p className="mt-1 text-lg font-bold text-amber-700 dark:text-amber-300">{money(product.price)}</p>
                           <div className="mt-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
                             {product.stock <= 5 ? (
                               <Badge variant="secondary" className="text-xs">{product.stock} en stock</Badge>

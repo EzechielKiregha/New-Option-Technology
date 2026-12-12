@@ -160,7 +160,7 @@ export default function ProductsPage() {
           if (!blobToken)
             throw new Error("BLOB_READ_WRITE_TOKEN is missing.");
           const blob = await put(
-            `Bora/products/images/${Date.now()}-${f.name}`,
+            `NewOptionTech/products/images/${Date.now()}-${f.name}`,
             f,
             {
               access: "public",
@@ -506,8 +506,8 @@ export default function ProductsPage() {
                         onClick={() => imageInputRef.current?.click()}
                         disabled={isUploading}
                         className={cn(
-                          "aspect-square rounded-lg border-2 border-dashed border-pink-400/60 flex flex-col items-center justify-center gap-1",
-                          "text-muted-foreground hover:border-pink-500 hover:bg-pink-50 dark:hover:bg-pink-950/20 transition-colors",
+                          "aspect-square rounded-lg border-2 border-dashed border-amber-400/60 flex flex-col items-center justify-center gap-1",
+                          "text-muted-foreground hover:border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/20 transition-colors",
                           isUploading && "opacity-50 cursor-not-allowed",
                         )}
                       >

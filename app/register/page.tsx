@@ -79,15 +79,15 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#faf8fa] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-pink-100/70 via-[#faf8fa] to-white px-4 dark:from-pink-950/30 dark:via-zinc-950 dark:to-zinc-950">
-      <Card className="w-full max-w-md shadow-xl shadow-pink-950/[0.04]">
+    <div className="min-h-screen flex items-center justify-center bg-[#faf8fa] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-100/70 via-[#faf8fa] to-white px-4 dark:from-amber-950/30 dark:via-zinc-950 dark:to-zinc-950">
+      <Card className="w-full max-w-md shadow-xl shadow-amber-950/[0.04]">
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 h-16 w-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/kyenia-mark.svg" alt="KYENIA SPORTS SHOP" className="h-full w-full rounded-full border border-pink-400/30 object-contain" />
+            <img src="/logo.jpeg" alt="NEW OPTION TECH" className="h-full w-full rounded-full border border-amber-400/30 object-contain" />
           </div>
-          <CardTitle className="text-2xl font-bold text-pink-gradient">Créer un compte</CardTitle>
-          <CardDescription>Rejoignez KYENIA SPORTS SHOP</CardDescription>
+          <CardTitle className="text-2xl font-bold text-amber-gradient">Créer un compte</CardTitle>
+          <CardDescription>Rejoignez NEW OPTION TECH</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">

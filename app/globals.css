@@ -4,7 +4,7 @@
 
 @layer base {
   * {
-    @apply border-pink-400/15 dark:border-pink-400/15;
+    @apply border-amber-400/15 dark:border-amber-400/15;
     box-sizing: border-box;
   }
   body {
@@ -16,7 +16,7 @@
     text-decoration: none;
   }
   ::selection {
-    @apply bg-pink-400/30 text-zinc-900 dark:bg-pink-400/50 dark:text-zinc-50;
+    @apply bg-amber-400/30 text-zinc-900 dark:bg-amber-400/50 dark:text-zinc-50;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
@@ -26,7 +26,7 @@
 @layer components {
   .ios-surface { @apply rounded-3xl border border-white/80 bg-white/85 shadow-sm shadow-zinc-900/[0.04] backdrop-blur-xl dark:border-zinc-800/80 dark:bg-zinc-900/85; }
   .ios-page-title { @apply text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-3xl; }
-  .ios-eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-pink-600 dark:text-pink-400; }
+  .ios-eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400; }
 }
 
 @layer base {
@@ -35,13 +35,13 @@
   ::-webkit-scrollbar-thumb { @apply rounded-full bg-zinc-300/80 dark:bg-zinc-700; border: 2px solid transparent; background-clip: padding-box; }
   table { @apply w-full border-separate border-spacing-0 text-sm; }
   thead th { @apply bg-zinc-50/80 text-left text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:bg-zinc-900/80 dark:text-zinc-400; }
-  tbody tr { @apply transition-colors hover:bg-pink-50/50 dark:hover:bg-pink-950/10; }
+  tbody tr { @apply transition-colors hover:bg-amber-50/50 dark:hover:bg-amber-950/10; }
   tbody td { @apply border-b border-zinc-100/80 dark:border-zinc-800/80; }
 }
 
 @layer utilities {
-  .text-pink-gradient {
-    @apply bg-gradient-to-r from-pink-400 via-pink-300 to-pink-500 bg-clip-text text-transparent;
+  .text-amber-gradient {
+    @apply bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 bg-clip-text text-transparent;
   }
 }
 

@@ -70,11 +70,8 @@ function ShopContent() {
     queryFn: getCategories,
   });
 
-  const sportsCategories = categories.filter((category) => /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test(category.name + " " + category.slug));
-
-  // Resolve sport category slug to id
   const resolvedCategoryId = categorySlug
-    ? sportsCategories.find((category) => category.slug === categorySlug)?.id || categoryId
+    ? categories.find((category) => category.slug === categorySlug)?.id || categoryId
     : categoryId;
 
   const { data, isLoading } = useQuery({
@@ -88,7 +85,7 @@ function ShopContent() {
       }),
   });
 
-  const products: Product[] = (data?.data || []).filter((product) => /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test((product.category?.name ?? "") + " " + (product.category?.slug ?? "")));
+  const products: Product[] = data?.data || [];
 
   const clearFilters = () => {
     setSearch("");
@@ -109,18 +106,18 @@ function ShopContent() {
               setCategoryId("");
               setCategorySlug("");
             }}
-            className={`rounded-full border px-3 py-1.5 text-sm transition ${!resolvedCategoryId ? "border-zinc-900 bg-pink-600 text-white shadow-sm dark:border-pink-500 dark:bg-pink-500 dark:text-white" : "hover:border-zinc-400"}`}
+            className={`rounded-full border px-3 py-1.5 text-sm transition ${!resolvedCategoryId ? "border-zinc-900 bg-amber-600 text-white shadow-sm dark:border-amber-500 dark:bg-amber-500 dark:text-white" : "hover:border-zinc-400"}`}
           >
             Tous
           </button>
-          {sportsCategories.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => {
                 setCategoryId(cat.id);
                 setCategorySlug("");
               }}
-              className={`rounded-full border px-3 py-1.5 text-sm transition ${resolvedCategoryId === cat.id ? "border-zinc-900 bg-pink-600 text-white shadow-sm dark:border-pink-500 dark:bg-pink-500 dark:text-white" : "hover:border-zinc-400"}`}
+              className={`rounded-full border px-3 py-1.5 text-sm transition ${resolvedCategoryId === cat.id ? "border-zinc-900 bg-amber-600 text-white shadow-sm dark:border-amber-500 dark:bg-amber-500 dark:text-white" : "hover:border-zinc-400"}`}
             >
               {cat.name}
             </button>
@@ -133,14 +130,14 @@ function ShopContent() {
           <SelectTrigger className="mt-3 ">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="text-pink-600 dark:text-zinc-100">
-            <SelectItem value="newest" className="dark:hover:text-pink-500">
+          <SelectContent className="text-amber-600 dark:text-zinc-100">
+            <SelectItem value="newest" className="dark:hover:text-amber-500">
               Plus récents
             </SelectItem>
-            <SelectItem value="price_asc" className="dark:hover:text-pink-500">
+            <SelectItem value="price_asc" className="dark:hover:text-amber-500">
               Prix croissant
             </SelectItem>
-            <SelectItem value="price_desc" className="dark:hover:text-pink-500">
+            <SelectItem value="price_desc" className="dark:hover:text-amber-500">
               Prix décroissant
             </SelectItem>
           </SelectContent>

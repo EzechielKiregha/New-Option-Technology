@@ -13,7 +13,7 @@ import { ProductImageCarousel } from "@/components/product-image-carousel";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = await prisma.product.findUnique({ where: { slug }, select: { name: true, description: true, images: true, slug: true } });
-  if (!product) return { title: "Produit introuvable | KYENIA SPORTS SHOP" };
+  if (!product) return { title: "Produit introuvable | NEW OPTION TECH" };
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const image = product.images[0] ? new URL(product.images[0], origin).toString() : undefined;
   const description = product.description.slice(0, 300);
   return {
-    title: product.name + " | KYENIA SPORTS SHOP",
+    title: product.name + " | NEW OPTION TECH",
     description,
     alternates: { canonical: productUrl },
-    openGraph: { type: "website", siteName: "KYENIA SPORTS SHOP", title: product.name, description, url: productUrl, images: image ? [{ url: image, alt: product.name }] : [] },
+    openGraph: { type: "website", siteName: "NEW OPTION TECH", title: product.name, description, url: productUrl, images: image ? [{ url: image, alt: product.name }] : [] },
     twitter: { card: image ? "summary_large_image" : "summary", title: product.name, description, images: image ? [image] : [] },
     other: image ? { "product:product_image": image } : undefined,
   };
@@ -54,17 +54,17 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     <main>
       <PublicHeader />
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <ProductImageCarousel images={product.images} alt={product.name} className="aspect-square rounded-3xl border border-pink-400/15 shadow-pink" sizes="(max-width: 1024px) 100vw, 50vw" />
+        <ProductImageCarousel images={product.images} alt={product.name} className="aspect-square rounded-3xl border border-amber-400/15 shadow-amber" sizes="(max-width: 1024px) 100vw, 50vw" />
 
         {/* Details */}
         <div className="flex flex-col justify-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-pink-500 dark:text-pink-400">
+          <p className="text-sm font-semibold uppercase tracking-widest text-amber-500 dark:text-amber-400">
             {product.category.name}
           </p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
             {product.name}
           </h1>
-          <p className="mt-5 text-3xl font-bold text-pink-600 dark:text-pink-400">{money(price)}</p>
+          <p className="mt-5 text-3xl font-bold text-amber-600 dark:text-amber-400">{money(price)}</p>
           <p className="mt-5 max-w-xl leading-7 text-zinc-600 dark:text-zinc-400">
             {product.description}
           </p>

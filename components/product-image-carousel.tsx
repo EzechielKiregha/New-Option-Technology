@@ -92,7 +92,7 @@ export function ProductImageCarousel({
           ))}
         </div>
       ) : (
-        <div className="grid h-full place-items-center text-pink-400/50">
+        <div className="grid h-full place-items-center text-amber-400/50">
           <Package className="size-12" />
         </div>
       )}

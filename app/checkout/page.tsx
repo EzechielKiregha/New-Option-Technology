@@ -34,7 +34,7 @@ const checkoutFormSchema = z.object({
 
 type CheckoutForm = z.infer<typeof checkoutFormSchema>;
 
-const SHOP_PHONE = "250792893751";
+const SHOP_PHONE = "250788790756";
 
 export default function CheckoutPage() {
   const { data: session } = useSession();
@@ -132,7 +132,7 @@ export default function CheckoutPage() {
       )
       .join("\n");
 
-    const message = `Bonjour KYENIA SPORTS SHOP,\n\nJe confirme ma commande *${orderNumber}*.\n\n*Nom:* ${orderDetails.fullName}\n*Téléphone:* ${orderDetails.phone}\n*Adresse:* ${orderDetails.address}\n\n*Articles:*\n${itemsList}\n\n*Total: ${money(orderDetails.total)}*\n\nMerci !`;
+    const message = `Bonjour NEW OPTION TECH,\n\nJe confirme ma commande *${orderNumber}*.\n\n*Nom:* ${orderDetails.fullName}\n*Téléphone:* ${orderDetails.phone}\n*Adresse:* ${orderDetails.address}\n\n*Articles:*\n${itemsList}\n\n*Total: ${money(orderDetails.total)}*\n\nMerci !`;
 
     return `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(message)}`;
   };
@@ -256,7 +256,7 @@ export default function CheckoutPage() {
                     id="phone"
                     type="tel"
                     {...register("phone")}
-                    placeholder="+250 792 893 751"
+                    placeholder="+250 788 790 756"
                   />
                   {errors.phone && (
                     <p className="text-xs text-red-500">
@@ -318,7 +318,7 @@ export default function CheckoutPage() {
             <Button
               type="submit"
               form="checkout-form"
-              className="w-full bg-pink-400 text-zinc-900 hover:bg-pink-300"
+              className="w-full bg-amber-400 text-zinc-900 hover:bg-amber-300"
               size="lg"
               disabled={loading}
             >

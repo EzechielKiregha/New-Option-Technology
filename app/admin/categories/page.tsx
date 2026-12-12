@@ -114,7 +114,7 @@ export default function CategoriesPage() {
         const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
         const blobStoreId = process.env.BLOB_STORE_ID;
         if (!blobToken) throw new Error("BLOB_READ_WRITE_TOKEN is missing.");
-        const blob = await put(`Bora/categories/images/${Date.now()}-${imageFile.name}`, imageFile, {
+        const blob = await put(`NewOptionTech/categories/images/${Date.now()}-${imageFile.name}`, imageFile, {
           access: "public",
           token: blobToken,
           ...(blobStoreId ? { storeId: blobStoreId } : {}),
@@ -264,7 +264,7 @@ export default function CategoriesPage() {
                       </div>
                     )}
                     {!imageFile && (
-                      <button type="button" onClick={() => imageInputRef.current?.click()} disabled={isUploading} className="grid size-24 shrink-0 place-items-center rounded-lg border-2 border-dashed border-pink-400/60 text-muted-foreground transition hover:border-pink-500 hover:bg-pink-50 dark:hover:bg-pink-950/20 disabled:cursor-not-allowed disabled:opacity-50">
+                      <button type="button" onClick={() => imageInputRef.current?.click()} disabled={isUploading} className="grid size-24 shrink-0 place-items-center rounded-lg border-2 border-dashed border-amber-400/60 text-muted-foreground transition hover:border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/20 disabled:cursor-not-allowed disabled:opacity-50">
                         <span className="flex flex-col items-center gap-1"><ImageIcon className="size-5" /><span className="text-[11px]">Ajouter</span></span>
                       </button>
                     )}

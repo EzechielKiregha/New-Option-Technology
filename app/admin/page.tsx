@@ -112,16 +112,16 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-zinc-950 p-6 text-white shadow-xl shadow-pink-950/10 sm:p-8">
-        <div className="absolute -right-8 -top-12 size-56 rounded-full bg-pink-600/20 blur-3xl" />
+      <section className="relative overflow-hidden rounded-3xl bg-zinc-950 p-6 text-white shadow-xl shadow-amber-950/10 sm:p-8">
+        <div className="absolute -right-8 -top-12 size-56 rounded-full bg-amber-600/20 blur-3xl" />
         <div className="relative flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-pink-300"><Trophy className="size-4" /> KYENIA SPORTS · ADMIN</p>
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-amber-300"><Trophy className="size-4" /> NEW OPTION TECH · ADMIN</p>
             <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Le terrain de votre boutique</h1>
             <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-300">Suivez les ventes, gardez un œil sur les commandes et préparez la prochaine journée de match.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button asChild className="bg-pink-500 text-white hover:bg-pink-400"><Link href="/admin/pos">Ouvrir la caisse <ArrowRight className="size-4" /></Link></Button>
+            <Button asChild className="bg-amber-500 text-white hover:bg-amber-400"><Link href="/admin/pos">Ouvrir la caisse <ArrowRight className="size-4" /></Link></Button>
             <Button asChild variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"><Link href="/admin/products">Gérer les produits <Package className="size-4" /></Link></Button>
           </div>
         </div>
@@ -179,11 +179,11 @@ export default function AdminDashboardPage() {
                     className="flex flex-1 flex-col items-center gap-2"
                   >
                     <div
-                      className="relative w-full rounded-lg bg-pink-100/50 dark:bg-pink-950/20"
+                      className="relative w-full rounded-lg bg-amber-100/50 dark:bg-amber-950/20"
                       style={{ height: "100%" }}
                     >
                       <div
-                        className="absolute bottom-0 w-full rounded-lg bg-pink-400 transition-all dark:bg-pink-400"
+                        className="absolute bottom-0 w-full rounded-lg bg-amber-400 transition-all dark:bg-amber-400"
                         style={{
                           height: `${(day.amount / maxSaleAmount) * 100}%`,
                           minHeight: "4px",
@@ -223,9 +223,9 @@ export default function AdminDashboardPage() {
                         {count} ({pct}%)
                       </span>
                     </div>
-                    <div className="mt-2 h-3 rounded-full bg-pink-100/50 dark:bg-pink-950/20">
+                    <div className="mt-2 h-3 rounded-full bg-amber-100/50 dark:bg-amber-950/20">
                       <div
-                        className="h-3 rounded-full bg-pink-400 transition-all"
+                        className="h-3 rounded-full bg-amber-400 transition-all"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

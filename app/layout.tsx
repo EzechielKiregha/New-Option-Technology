@@ -14,14 +14,14 @@ const electrolize = Electrolize({
 
 export const metadata: Metadata = {
   icons: {
-    icon: "/kyenia-mark.svg",
-    shortcut: "/kyenia-mark.svg",
-    apple: "/kyenia-mark.svg",
+    icon: "/logo.jpeg",
+    shortcut: "/logo.jpeg",
+    apple: "/logo.jpeg",
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "KYENIA SPORTS SHOP",
+  title: "NEW OPTION TECH",
   description:
-    "KYENIA SPORTS SHOP — Vareuses, équipements et accessoires de sport pour enfants et adultes, avec une commande simple sur WhatsApp.",
+    "NEW OPTION TECH — Smartphones and mobile accessories at great prices. Visit our store in TCB Building, Nyarugenge, Kigali.",
   keywords: ["shop", "business"],
 };
 

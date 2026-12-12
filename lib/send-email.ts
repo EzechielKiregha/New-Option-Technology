@@ -32,7 +32,7 @@ export async function sendEmail(
 
   try {
     await transport.sendMail({
-      from: process.env.EMAIL_FROM || `"KYENIA SPORTS SHOP" <noreply@kyeniashop.com>`,
+      from: process.env.EMAIL_FROM || `"NEW OPTION TECH" <noreply@newoptiontech.rw>`,
       to,
       subject,
       html,
