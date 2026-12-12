@@ -22,7 +22,7 @@ import {
 import { useCartStore } from "@/stores/cart-store";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-const navLinks = [{ label: "Boutique", href: "/shop" }];
+const navLinks = [{ label: "Shop", href: "/shop" }];
 
 export function PublicHeader() {
   const { data: session } = useSession();
@@ -99,7 +99,7 @@ export function PublicHeader() {
                 >
                   <Link href="/customer" className="dark:hover:text-amber-500">
                     <User className="mr-1 h-4 w-4 text-amber-500 dark:hover:text-amber-500" />
-                    {session.user.name?.split(" ")[0]}
+              {session.user.name?.split(" ")[0]}
                   </Link>
                 </Button>
               )}
@@ -160,7 +160,7 @@ export function PublicHeader() {
                       onClick={() => setOpen(false)}
                       className="text-sm font-medium"
                     >
-                      Mon compte
+                        My account
                     </Link>
                     <Button
                       variant="outline"
@@ -172,13 +172,13 @@ export function PublicHeader() {
                       className="flex text-amber-500 dark:hover:text-amber-500"
                     >
                       <LogOut className="mr-2 h-4 w-4 dark:hover:text-amber-500" />
-                      Se déconnecter
+                      Sign out
                     </Button>
                   </>
                 ) : (
                   <Button size="sm" asChild>
                     <Link href="/login" onClick={() => setOpen(false)}>
-                      Se connecter
+                      Sign in
                     </Link>
                   </Button>
                 )}

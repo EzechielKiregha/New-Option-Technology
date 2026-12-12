@@ -30,7 +30,7 @@
 }
 
 @layer base {
-  body { @apply bg-[#faf8fa] dark:bg-zinc-950; background-image: radial-gradient(ellipse at top, rgba(244, 114, 182, 0.08), transparent 42%); }
+  body { @apply bg-[#faf9f6] dark:bg-zinc-950; background-image: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.08), transparent 42%); }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { @apply rounded-full bg-zinc-300/80 dark:bg-zinc-700; border: 2px solid transparent; background-clip: padding-box; }
   table { @apply w-full border-separate border-spacing-0 text-sm; }

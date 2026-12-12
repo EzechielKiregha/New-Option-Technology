@@ -16,7 +16,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-[#faf8fa] dark:bg-zinc-950">
+    <div className="min-h-screen bg-[#faf9f6] dark:bg-zinc-950">
       <PublicHeader />
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-5 rounded-3xl border border-white/80 bg-white/75 px-5 py-4 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/65">

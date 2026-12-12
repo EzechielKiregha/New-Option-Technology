@@ -61,7 +61,7 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#faf8fa] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-100/70 via-[#faf8fa] to-white px-4 dark:from-amber-950/30 dark:via-zinc-950 dark:to-zinc-950">
+    <div className="min-h-screen flex items-center justify-center bg-[#faf9f6] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-100/70 via-[#faf9f6] to-white px-4 dark:from-amber-950/30 dark:via-zinc-950 dark:to-zinc-950">
       <Card className="w-full max-w-md shadow-xl shadow-amber-950/[0.04]">
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 h-16 w-16">

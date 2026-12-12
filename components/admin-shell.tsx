@@ -128,7 +128,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#faf8fa] dark:bg-zinc-950">
+    <div className="flex h-screen overflow-hidden bg-[#faf9f6] dark:bg-zinc-950">
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-white/80 bg-white/65 backdrop-blur-2xl dark:border-zinc-800 dark:bg-zinc-950/70 lg:block">
         <SidebarNav />
