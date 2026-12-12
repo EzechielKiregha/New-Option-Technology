@@ -58,8 +58,9 @@ function ShopSkeleton() {
 function ShopContent() {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get("category") || "";
+  const initialSearch = searchParams.get("search") || "";
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [categoryId, setCategoryId] = useState("");
   const [categorySlug, setCategorySlug] = useState(initialCategory);
   const [sort, setSort] = useState("newest");

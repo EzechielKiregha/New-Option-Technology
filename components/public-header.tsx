@@ -114,7 +114,7 @@ export function PublicHeader() {
             </div>
           ) : (
             <Button size="sm" asChild className="hidden md:inline-flex">
-              <Link href="/login">Se connecter</Link>
+              <Link href="/login">Sign in</Link>
             </Button>
           )}
 
