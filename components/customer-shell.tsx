@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 import { PublicHeader } from "@/components/public-header";
 
 const links = [
-  { label: "Tableau de bord", href: "/customer", icon: LayoutDashboard },
-  { label: "Mes commandes", href: "/customer/orders", icon: ShoppingBag },
+  { label: "Dashboard", href: "/customer", icon: LayoutDashboard },
+  { label: "My orders", href: "/customer/orders", icon: ShoppingBag },
   { label: "Mon profil", href: "/customer/profile", icon: User },
 ];
 
@@ -21,7 +21,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-5 rounded-3xl border border-white/80 bg-white/75 px-5 py-4 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/65">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">Mon espace NEW OPTION TECH</p>
-          <h1 className="mt-1 text-xl font-bold tracking-tight">{links.find((link) => link.href === pathname)?.label ?? "Mon compte"}</h1>
+          <h1 className="mt-1 text-xl font-bold tracking-tight">{links.find((link) => link.href === pathname)?.label ?? "My account"}</h1>
         </div>
         <div className="flex flex-col gap-5 lg:flex-row">
           <nav className="flex gap-1 overflow-x-auto rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-sm backdrop-blur-xl lg:w-52 lg:shrink-0 lg:flex-col lg:self-start dark:border-zinc-800 dark:bg-zinc-900/75">

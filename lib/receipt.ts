@@ -54,11 +54,11 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   doc.setFont("helvetica", "normal");
 
   const infoRows: [string, string][] = [
-    ["Numero", input.number],
-    ["Date", new Date().toLocaleDateString("fr-FR", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })],
+    ["Receipt number", input.number],
+    ["Date", new Date().toLocaleDateString("en-RW", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })],
   ];
-  if (input.customerName) infoRows.push(["Client", input.customerName]);
-  if (input.paymentMethod) infoRows.push(["Paiement", input.paymentMethod]);
+  if (input.customerName) infoRows.push(["Customer", input.customerName]);
+  if (input.paymentMethod) infoRows.push(["Payment", input.paymentMethod]);
 
   for (const [label, value] of infoRows) {
     doc.setFont("helvetica", "bold");
@@ -73,7 +73,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   autoTable(doc, {
     startY: y,
     margin: { left: MARGIN, right: MARGIN },
-    head: [["Produit", "Qte", "Prix unit.", "Total"]],
+    head: [["Product", "Qty", "Unit price", "Total"]],
     body: input.items.map((item) => {
       const unitPrice = typeof item.price === "number" ? item.price : parseFloat(String(item.price).replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
       const lineTotal = unitPrice * item.quantity;
@@ -107,20 +107,20 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   if (input.subtotal) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
-    doc.text(`Sous-total : ${input.subtotal}`, summaryX, y, { align: "right" });
+    doc.text(`Subtotal: ${input.subtotal}`, summaryX, y, { align: "right" });
     y += 6;
   }
 
   if (input.discount && input.discount > 0) {
     doc.setTextColor(220, 38, 38);
-    doc.text(`Remise : -${input.discount.toFixed(2)} RWF`, summaryX, y, { align: "right" });
+    doc.text(`Discount: -${input.discount.toFixed(2)} RWF`, summaryX, y, { align: "right" });
     doc.setTextColor(0, 0, 0);
     y += 6;
   }
 
   doc.setFontSize(13);
   doc.setFont("helvetica", "bold");
-  doc.text(`Total : ${input.total}`, summaryX, y, { align: "right" });
+  doc.text(`Total: ${input.total}`, summaryX, y, { align: "right" });
   y += 16;
 
   // ─── Footer ──────────────────────────────────────────────────
@@ -130,7 +130,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
 
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
-  doc.text("Merci pour votre achat !", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.text("Thank you for your purchase!", PAGE_WIDTH / 2, y, { align: "center" });
   y += 6;
   doc.setFontSize(8);
   doc.setTextColor(120, 120, 120);
@@ -144,7 +144,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   doc.setFontSize(7);
   doc.setFont("helvetica", "bold");
   doc.setTextColor(100, 100, 100);
-  doc.text("Les marchandises achetées ne sont ni remises ni échangées", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.text("Items purchased cannot be returned or exchanged.", PAGE_WIDTH / 2, y, { align: "center" });
 
   // ─── Generate PDF buffer ─────────────────────────────────────
   const pdfBuffer = Buffer.from(doc.output("arraybuffer"));

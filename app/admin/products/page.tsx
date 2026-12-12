@@ -142,7 +142,7 @@ export default function ProductsPage() {
       setImageFiles((prev) => [...prev, url]);
       setUrlInput("");
     } catch {
-      toast({ title: "URL invalide", variant: "destructive" });
+      toast({ title: "Invalid URL", variant: "destructive" });
     }
   };
 
@@ -177,10 +177,10 @@ export default function ProductsPage() {
 
       if (editing) {
         await updateProduct.mutateAsync({ id: editing.id, data: payload });
-        toast({ title: "Produit mis à jour" });
+        toast({ title: "Product updated" });
       } else {
         await createProduct.mutateAsync(payload);
-        toast({ title: "Produit créé" });
+        toast({ title: "Product created" });
       }
       setDialogOpen(false);
       setEditing(null);
@@ -189,8 +189,8 @@ export default function ProductsPage() {
       console.log(err);
       setIsUploading(false);
       toast({
-        title: "Erreur",
-        description: "Une erreur est survenue.",
+        title: "Error",
+        description: "Something went wrong.",
         variant: "destructive",
       });
     }
@@ -200,12 +200,12 @@ export default function ProductsPage() {
     if (!deleteTarget) return;
     try {
       await deleteProduct.mutateAsync(deleteTarget.id);
-      toast({ title: "Produit supprimé" });
+      toast({ title: "Product deleted" });
       setDeleteTarget(null);
     } catch {
       toast({
-        title: "Erreur",
-        description: "Impossible de supprimer ce produit.",
+        title: "Error",
+        description: "Unable to delete this product.",
         variant: "destructive",
       });
     }
@@ -228,9 +228,9 @@ export default function ProductsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Produits</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Products</h1>
         <p className="text-sm text-zinc-500">
-          Gérez les articles, les prix, les catégories et les niveaux de stock.
+          Manage products, pricing, categories, and stock levels.
         </p>
       </div>
 
@@ -239,7 +239,7 @@ export default function ProductsPage() {
         <div className="relative max-w-sm flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <Input
-            placeholder="Rechercher un produit..."
+            placeholder="Search products..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9"
@@ -247,7 +247,7 @@ export default function ProductsPage() {
         </div>
         <Button onClick={openCreate}>
           <Plus className="mr-2 h-4 w-4" />
-          Ajouter un produit
+          Add product
         </Button>
       </div>
 
@@ -263,17 +263,17 @@ export default function ProductsPage() {
       ) : products.length === 0 ? (
         <EmptyState
           icon={ShoppingBag}
-          title="Aucun produit"
+          title="No products"
           description={
             search
-              ? "Aucun produit ne correspond à votre recherche."
-              : "Commencez par ajouter votre premier produit."
+              ? "No products match your search."
+              : "Add your first product to get started."
           }
         >
           {!search && (
             <Button onClick={openCreate}>
               <Plus className="mr-2 h-4 w-4" />
-              Ajouter un produit
+              Add product
             </Button>
           )}
         </EmptyState>
@@ -283,9 +283,9 @@ export default function ProductsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b text-left text-zinc-500">
-                  <th className="px-5 py-3 font-medium">Produit</th>
-                  <th className="px-5 py-3 font-medium">Catégorie</th>
-                  <th className="px-5 py-3 font-medium">Prix</th>
+                  <th className="px-5 py-3 font-medium">Product</th>
+                  <th className="px-5 py-3 font-medium">Category</th>
+                  <th className="px-5 py-3 font-medium">Price</th>
                   <th className="px-5 py-3 font-medium">Stock</th>
                   <th className="px-5 py-3 font-medium">SKU</th>
                   <th className="px-5 py-3 font-medium text-right">Actions</th>
@@ -338,12 +338,12 @@ export default function ProductsPage() {
         <DialogContent className="w-[95vw] max-h-[90dvh] max-w-lg overflow-x-hidden overflow-y-auto p-4 sm:w-full sm:p-6">
           <DialogHeader>
             <DialogTitle>
-              {editing ? "Modifier le produit" : "Ajouter un produit"}
+              {editing ? "Edit product" : "Add product"}
             </DialogTitle>
           </DialogHeader>
           <form onSubmit={form.handleSubmit(onSubmit)} className="min-w-0 space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Nom</Label>
+              <Label htmlFor="name">Name</Label>
               <Input id="name" {...form.register("name")} />
               {form.formState.errors.name && (
                 <p className="text-xs text-red-500">
@@ -381,7 +381,7 @@ export default function ProductsPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="price">Prix</Label>
+                <Label htmlFor="price">Sale price (RWF)</Label>
                 <Input id="price" type="number" {...form.register("price")} />
                 {form.formState.errors.price && (
                   <p className="text-xs text-red-500">
@@ -390,7 +390,7 @@ export default function ProductsPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="costPrice">Prix [+10 unites]</Label>
+                <Label htmlFor="costPrice">Cost price (RWF)</Label>
                 <Input
                   id="costPrice"
                   type="number"
@@ -406,7 +406,7 @@ export default function ProductsPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="stock">Stock</Label>
+                <Label htmlFor="stock">Stock quantity</Label>
                 <Input id="stock" type="number" {...form.register("stock")} />
                 {form.formState.errors.stock && (
                   <p className="text-xs text-red-500">
@@ -426,7 +426,7 @@ export default function ProductsPage() {
             </div>
 
             <div className="space-y-2">
-              <Label>Catégorie</Label>
+              <Label>Category</Label>
               <Select
                 value={form.watch("categoryId")}
                 onValueChange={(val) =>
@@ -434,7 +434,7 @@ export default function ProductsPage() {
                 }
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Sélectionner une catégorie" />
+                  <SelectValue placeholder="Select a category" />
                 </SelectTrigger>
                 <SelectContent>
                   {categories?.map((cat) => (
@@ -453,20 +453,20 @@ export default function ProductsPage() {
 
             {/* Image Upload / URL Section */}
             <div className="space-y-2">
-              <Label>Images du produit</Label>
+              <Label>Product images</Label>
               <p className="text-xs text-muted-foreground">
-                JPG, PNG, WEBP — max 5MB chacune — jusqu&apos;à 6 images
+                JPG, PNG, WEBP — max 5 MB each — up to 6 images
               </p>
 
               <Tabs defaultValue="upload" className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="upload">
                     <ImageIcon className="mr-1.5 h-3.5 w-3.5" />
-                    Uploader
+                    Upload
                   </TabsTrigger>
                   <TabsTrigger value="url">
                     <Link2 className="mr-1.5 h-3.5 w-3.5" />
-                    URL
+                    Image URL
                   </TabsTrigger>
                 </TabsList>
                 <TabsContent value="upload" className="mt-3">
@@ -512,7 +512,7 @@ export default function ProductsPage() {
                         )}
                       >
                         <ImageIcon className="size-5" />
-                        <span className="text-[11px]">Ajouter</span>
+                        <span className="text-[11px]">Add image</span>
                       </button>
                     )}
                   </div>
@@ -591,7 +591,7 @@ export default function ProductsPage() {
                   setEditing(null);
                 }}
               >
-                Annuler
+                Cancel
               </Button>
               <Button
                 type="submit"
@@ -602,10 +602,10 @@ export default function ProductsPage() {
                 }
               >
                 {isUploading
-                  ? "Upload en cours..."
+                  ? "Uploading..."
                   : editing
-                    ? "Enregistrer"
-                    : "Créer"}
+                    ? "Save changes"
+                    : "Create product"}
               </Button>
             </DialogFooter>
           </form>
@@ -618,9 +618,9 @@ export default function ProductsPage() {
         onOpenChange={(open) => {
           if (!open) setDeleteTarget(null);
         }}
-        title="Supprimer le produit"
-        description={`Voulez-vous vraiment supprimer « ${deleteTarget?.name} » ? Cette action est irréversible.`}
-        confirmLabel="Supprimer"
+        title="Delete product"
+        description={`Are you sure you want to delete “${deleteTarget?.name}”? This action cannot be undone.`}
+        confirmLabel="Delete"
         variant="destructive"
         loading={deleteProduct.isPending}
         onConfirm={handleDelete}

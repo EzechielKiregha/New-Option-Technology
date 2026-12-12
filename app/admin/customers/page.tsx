@@ -26,8 +26,8 @@ export default function CustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Clients</h1>
-        <p className="text-sm text-zinc-500">Consultez les profils clients et l&apos;historique de leurs commandes.</p>
+        <h1 className="text-2xl font-bold tracking-tight">Customers</h1>
+        <p className="text-sm text-zinc-500">View customer profiles and their order history.</p>
       </div>
 
       {/* Toolbar */}
@@ -35,7 +35,7 @@ export default function CustomersPage() {
         <div className="relative max-w-sm flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <Input
-            placeholder="Rechercher un client..."
+            placeholder="Search customers..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             className="pl-9"
@@ -55,8 +55,8 @@ export default function CustomersPage() {
       ) : customers.length === 0 ? (
         <EmptyState
           icon={Users}
-          title="Aucun client"
-          description={search ? "Aucun client ne correspond à votre recherche." : "Les clients apparaîtront ici."}
+          title="No customers"
+          description={search ? "No customers match your search." : "Customers will appear here."}
         />
       ) : (
         <Card className="rounded-2xl border p-0">
@@ -64,11 +64,11 @@ export default function CustomersPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b text-left text-zinc-500">
-                  <th className="px-5 py-3 font-medium">Nom</th>
-                  <th className="px-5 py-3 font-medium">Téléphone</th>
+                  <th className="px-5 py-3 font-medium">Name</th>
+                  <th className="px-5 py-3 font-medium">Phone</th>
                   <th className="px-5 py-3 font-medium">Email</th>
-                  <th className="px-5 py-3 font-medium">Rôle</th>
-                  <th className="px-5 py-3 font-medium">Date d&apos;inscription</th>
+                  <th className="px-5 py-3 font-medium">Role</th>
+                  <th className="px-5 py-3 font-medium">Joined</th>
                 </tr>
               </thead>
               <tbody>
@@ -79,11 +79,11 @@ export default function CustomersPage() {
                     <td className="px-5 py-3 text-zinc-500">{customer.email ?? "—"}</td>
                     <td className="px-5 py-3">
                       <Badge variant={customer.role === "ADMIN" ? "default" : "secondary"}>
-                        {customer.role === "ADMIN" ? "Admin" : "Client"}
+                        {customer.role === "ADMIN" ? "Admin" : "Customer"}
                       </Badge>
                     </td>
                     <td className="px-5 py-3 text-zinc-500">
-                      {new Date(customer.createdAt).toLocaleDateString("fr-FR")}
+                      {new Date(customer.createdAt).toLocaleDateString("en-RW")}
                     </td>
                   </tr>
                 ))}
@@ -103,7 +103,7 @@ export default function CustomersPage() {
             onClick={() => setPage((p) => p - 1)}
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
-            Précédent
+            Previous
           </Button>
           <span className="text-sm text-zinc-500">
             Page {page} sur {totalPages}
@@ -114,7 +114,7 @@ export default function CustomersPage() {
             disabled={page >= totalPages}
             onClick={() => setPage((p) => p + 1)}
           >
-            Suivant
+            Next
             <ChevronRight className="ml-1 h-4 w-4" />
           </Button>
         </div>

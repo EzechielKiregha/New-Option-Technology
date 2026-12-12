@@ -40,7 +40,7 @@ function LoginContent() {
       });
 
       if (result?.error) {
-        setError("Identifiants incorrects. Veuillez réessayer.");
+        setError("Incorrect login details. Please try again.");
         return;
       }
 
@@ -54,7 +54,7 @@ function LoginContent() {
       router.replace(callbackMatchesRole ? requestedCallbackUrl! : roleHome);
       router.refresh();
     } catch {
-      setError("Connexion impossible. Veuillez réessayer.");
+      setError("Unable to sign in. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -69,7 +69,7 @@ function LoginContent() {
             <img src="/logo.jpeg" alt="NEW OPTION TECH" className="h-full w-full rounded-full border border-amber-400/30 object-contain" />
           </div>
           <CardTitle className="text-2xl font-bold text-amber-gradient">NEW OPTION TECH</CardTitle>
-          <CardDescription>Connectez-vous a votre compte</CardDescription>
+          <CardDescription>Sign in to your account</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
@@ -79,18 +79,18 @@ function LoginContent() {
               </div>
             )}
             <div className="space-y-2">
-              <Label htmlFor="login">Email ou téléphone</Label>
+              <Label htmlFor="login">Email or phone</Label>
               <Input
                 id="login"
                 type="text"
-                placeholder="email@exemple.com ou 06..."
+                placeholder="email@example.com or +250..."
                 value={login}
                 onChange={(e) => setLogin(e.target.value)}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Mot de passe</Label>
+              <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
                 type="password"
@@ -104,12 +104,12 @@ function LoginContent() {
           <CardFooter className="flex flex-col gap-3">
             <Button type="submit" className="w-full" disabled={loading}>
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              Se connecter
+              Sign in
             </Button>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Pas encore de compte ?{" "}
+              Don't have an account yet?{" "}
               <Link href="/register" className="text-zinc-900 underline underline-offset-4 hover:text-zinc-700 dark:text-zinc-50 dark:hover:text-zinc-300">
-                Créer un compte
+                Create an account
               </Link>
             </p>
           </CardFooter>

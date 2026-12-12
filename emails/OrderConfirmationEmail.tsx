@@ -32,7 +32,7 @@ export const OrderConfirmationEmail = ({
   <Html>
     <Head />
     <Preview>
-      Commande {orderNumber} confirmee - NEW OPTION TECH
+      Order {orderNumber} confirmed — NEW OPTION TECH
     </Preview>
     <Body
       style={{
@@ -72,7 +72,7 @@ export const OrderConfirmationEmail = ({
             NEW OPTION TECH
           </Text>
           <Text style={{ fontSize: "13px", margin: 0, opacity: 0.7 }}>
-            Confirmation de commande
+            Order confirmation
           </Text>
         </Section>
 
@@ -86,7 +86,7 @@ export const OrderConfirmationEmail = ({
               margin: "0 0 16px",
             }}
           >
-            Merci pour votre commande, {customerName} !
+            Thank you for your order, {customerName}!
           </Heading>
 
           <Text
@@ -97,7 +97,7 @@ export const OrderConfirmationEmail = ({
               margin: "0 0 8px",
             }}
           >
-            Votre commande <strong>{orderNumber}</strong> a bien ete enregistree.
+            Your order <strong>{orderNumber}</strong> has been placed.
           </Text>
 
           {/* Order summary */}
@@ -120,7 +120,7 @@ export const OrderConfirmationEmail = ({
                 margin: "0 0 12px",
               }}
             >
-              Resume de la commande
+              Order summary
             </Text>
 
             {items.map((item, i) => (
@@ -149,7 +149,7 @@ export const OrderConfirmationEmail = ({
                 textAlign: "right" as const,
               }}
             >
-              Total : {total}
+              Total: {total}
             </Text>
           </Section>
 
@@ -161,7 +161,7 @@ export const OrderConfirmationEmail = ({
               margin: "16px 0 0",
             }}
           >
-            Vous pouvez suivre votre commande depuis votre espace client.
+            You can track your order from your customer account.
           </Text>
         </Section>
 
@@ -177,10 +177,10 @@ export const OrderConfirmationEmail = ({
           }}
         >
           <Text style={{ margin: 0 }}>
-            Merci de faire confiance a NEW OPTION TECH.
+            Thank you for choosing NEW OPTION TECH.
           </Text>
           <Text style={{ margin: "8px 0 0" }}>
-            Cet email a ete envoye automatiquement. Merci de ne pas y repondre.
+            This email was sent automatically. Please do not reply.
           </Text>
         </Section>
       </Container>

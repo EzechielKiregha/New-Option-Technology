@@ -30,13 +30,13 @@ import { Separator } from "@/components/ui/separator";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
-  { label: "Tableau de bord", href: "/admin", icon: LayoutDashboard },
-  { label: "Point de vente", href: "/admin/pos", icon: Store },
-  { label: "Produits", href: "/admin/products", icon: ShoppingBag },
-  { label: "Catégories", href: "/admin/categories", icon: Tags },
-  { label: "Commandes", href: "/admin/orders", icon: ClipboardList },
-  { label: "Clients", href: "/admin/customers", icon: Users },
-  { label: "Inventaire", href: "/admin/inventory", icon: Package },
+  { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { label: "Point of Sale", href: "/admin/pos", icon: Store },
+  { label: "Products", href: "/admin/products", icon: ShoppingBag },
+  { label: "Categories", href: "/admin/categories", icon: Tags },
+  { label: "Orders", href: "/admin/orders", icon: ClipboardList },
+  { label: "Customers", href: "/admin/customers", icon: Users },
+  { label: "Inventory", href: "/admin/inventory", icon: Package },
 ];
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -107,7 +107,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           <Button variant="outline" size="sm" className="flex-1" asChild>
             <Link href="/">
               <ChevronLeft className="mr-1 h-3 w-3" />
-              Boutique
+              Storefront
             </Link>
           </Button>
           <ThemeToggle />
@@ -137,7 +137,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       {/* Mobile sidebar */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent side="left" className="w-72 rounded-r-3xl border-r border-amber-100 bg-white/95 p-0 backdrop-blur-2xl dark:border-zinc-800 dark:bg-zinc-950/95">
-          <SheetTitle className="sr-only">Menu admin</SheetTitle>
+          <SheetTitle className="sr-only">Admin menu</SheetTitle>
           <SidebarNav onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
       </Sheet>

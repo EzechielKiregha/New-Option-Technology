@@ -19,7 +19,7 @@ export async function GET(request: Request) {
         where: { slug },
         include: { category: true },
       });
-      if (!product) return notFound("Produit introuvable");
+      if (!product) return notFound("Product not found");
       return ok(product);
     }
 

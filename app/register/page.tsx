@@ -29,7 +29,7 @@ export default function RegisterPage() {
     }
 
     if (form.password.length < 6) {
-      setError("Le mot de passe doit contenir au moins 6 caractères.");
+      setError("Password must be at least 6 characters long.");
       return;
     }
 
@@ -50,7 +50,7 @@ export default function RegisterPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Erreur lors de l'inscription.");
+        setError(data.error || "Registration failed.");
         setLoading(false);
         return;
       }
@@ -65,7 +65,7 @@ export default function RegisterPage() {
       setLoading(false);
 
       if (result?.error) {
-        setError("Compte créé mais connexion échouée. Veuillez vous connecter.");
+        setError("Your account was created, but sign-in failed. Please sign in.");
         router.push("/login");
         return;
       }
@@ -74,7 +74,7 @@ export default function RegisterPage() {
       router.refresh();
     } catch {
       setLoading(false);
-      setError("Erreur de connexion au serveur.");
+      setError("Unable to connect to the server.");
     }
   };
 
@@ -86,7 +86,7 @@ export default function RegisterPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.jpeg" alt="NEW OPTION TECH" className="h-full w-full rounded-full border border-amber-400/30 object-contain" />
           </div>
-          <CardTitle className="text-2xl font-bold text-amber-gradient">Créer un compte</CardTitle>
+          <CardTitle className="text-2xl font-bold text-amber-gradient">Create an account</CardTitle>
           <CardDescription>Rejoignez NEW OPTION TECH</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
@@ -97,35 +97,35 @@ export default function RegisterPage() {
               </div>
             )}
             <div className="space-y-2">
-              <Label htmlFor="name">Nom complet</Label>
-              <Input id="name" placeholder="Jean Dupont" value={form.name} onChange={update("name")} required />
+              <Label htmlFor="name">Full name</Label>
+              <Input id="name" placeholder="Alex Johnson" value={form.name} onChange={update("name")} required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">Téléphone</Label>
-              <Input id="phone" type="tel" placeholder="06 12 34 56 78" value={form.phone} onChange={update("phone")} required />
+              <Label htmlFor="phone">Phone</Label>
+              <Input id="phone" type="tel" placeholder="+250 788 000 000" value={form.phone} onChange={update("phone")} required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email (optionnel)</Label>
-              <Input id="email" type="email" placeholder="email@exemple.com" value={form.email} onChange={update("email")} />
+              <Label htmlFor="email">Email (optional)</Label>
+              <Input id="email" type="email" placeholder="email@example.com" value={form.email} onChange={update("email")} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Mot de passe</Label>
+              <Label htmlFor="password">Password</Label>
               <Input id="password" type="password" placeholder="••••••••" value={form.password} onChange={update("password")} required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirmer le mot de passe</Label>
+              <Label htmlFor="confirmPassword">Confirm password</Label>
               <Input id="confirmPassword" type="password" placeholder="••••••••" value={form.confirmPassword} onChange={update("confirmPassword")} required />
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-3">
             <Button type="submit" className="w-full" disabled={loading}>
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              Créer mon compte
+              Create my account
             </Button>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Déjà un compte ?{" "}
+              Already have an account?{" "}
               <Link href="/login" className="text-zinc-900 underline underline-offset-4 hover:text-zinc-700 dark:text-zinc-50 dark:hover:text-zinc-300">
-                Se connecter
+                Sign in
               </Link>
             </p>
           </CardFooter>

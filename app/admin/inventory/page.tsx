@@ -11,8 +11,8 @@ import { EmptyState } from "@/components/empty-state";
 import { Package, ChevronLeft, ChevronRight } from "lucide-react";
 
 function stockBadge(stock: number) {
-  if (stock === 0) return <Badge variant="destructive">Rupture</Badge>;
-  if (stock < 10) return <Badge variant="warning">Faible ({stock})</Badge>;
+  if (stock === 0) return <Badge variant="destructive">Out of stock</Badge>;
+  if (stock < 10) return <Badge variant="warning">Low ({stock})</Badge>;
   return <Badge variant="success">OK ({stock})</Badge>;
 }
 
@@ -37,7 +37,7 @@ function ProductTable({ products, isLoading, emptyMessage }: {
     return (
       <EmptyState
         icon={Package}
-        title="Aucun produit"
+        title="No products"
         description={emptyMessage}
       />
     );
@@ -49,7 +49,7 @@ function ProductTable({ products, isLoading, emptyMessage }: {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b text-left text-zinc-500">
-              <th className="px-5 py-3 font-medium">Produit</th>
+              <th className="px-5 py-3 font-medium">Product</th>
               <th className="px-5 py-3 font-medium">SKU</th>
               <th className="px-5 py-3 font-medium">Stock</th>
             </tr>
@@ -84,7 +84,7 @@ function Pagination({ page, totalPages, onPageChange }: {
         onClick={() => onPageChange(page - 1)}
       >
         <ChevronLeft className="mr-1 h-4 w-4" />
-        Précédent
+        Previous
       </Button>
       <span className="text-sm text-zinc-500">
         Page {page} sur {totalPages}
@@ -95,7 +95,7 @@ function Pagination({ page, totalPages, onPageChange }: {
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
       >
-        Suivant
+        Next
         <ChevronRight className="ml-1 h-4 w-4" />
       </Button>
     </div>
@@ -110,7 +110,7 @@ function AllProductsTab() {
 
   return (
     <div className="space-y-4">
-      <ProductTable products={products} isLoading={isLoading} emptyMessage="Aucun produit en inventaire." />
+      <ProductTable products={products} isLoading={isLoading} emptyMessage="No products in inventory." />
       <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
     </div>
   );
@@ -124,7 +124,7 @@ function LowStockTab() {
 
   return (
     <div className="space-y-4">
-      <ProductTable products={products} isLoading={isLoading} emptyMessage="Aucun produit en stock faible." />
+      <ProductTable products={products} isLoading={isLoading} emptyMessage="No low-stock products." />
       <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
     </div>
   );
@@ -152,8 +152,8 @@ function MovementsTab() {
     return (
       <EmptyState
         icon={Package}
-        title="Aucun mouvement"
-        description="Les mouvements de stock apparaîtront ici."
+        title="No stock movements"
+        description="Stock movements will appear here."
       />
     );
   }
@@ -165,9 +165,9 @@ function MovementsTab() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b text-left text-zinc-500">
-                <th className="px-5 py-3 font-medium">Produit</th>
+                <th className="px-5 py-3 font-medium">Product</th>
                 <th className="px-5 py-3 font-medium">Type</th>
-                <th className="px-5 py-3 font-medium">Quantité</th>
+                <th className="px-5 py-3 font-medium">Quantity</th>
                 <th className="px-5 py-3 font-medium">Date</th>
               </tr>
             </thead>
@@ -177,12 +177,12 @@ function MovementsTab() {
                   <td className="px-5 py-3 font-medium">{mv.product?.name ?? "—"}</td>
                   <td className="px-5 py-3">
                     <Badge variant={mv.type === "IN" ? "success" : "warning"}>
-                      {mv.type === "IN" ? "Entrée" : "Sortie"}
+                      {mv.type === "IN" ? "Stock in" : "Stock out"}
                     </Badge>
                   </td>
                   <td className="px-5 py-3">{mv.quantity}</td>
                   <td className="px-5 py-3 text-zinc-500">
-                    {new Date(mv.createdAt).toLocaleDateString("fr-FR")}
+                    {new Date(mv.createdAt).toLocaleDateString("en-RW")}
                   </td>
                 </tr>
               ))}
@@ -199,14 +199,14 @@ export default function InventoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Inventaire</h1>
-        <p className="text-sm text-zinc-500">Surveillez le stock et les mouvements d&apos;inventaire.</p>
+        <h1 className="text-2xl font-bold tracking-tight">Inventory</h1>
+        <p className="text-sm text-zinc-500">Monitor stock levels and inventory movements.</p>
       </div>
 
       <Tabs defaultValue="all">
         <TabsList>
-          <TabsTrigger value="all">Tous</TabsTrigger>
-          <TabsTrigger value="low">Stock faible</TabsTrigger>
+          <TabsTrigger value="all">All stock</TabsTrigger>
+          <TabsTrigger value="low">Low stock</TabsTrigger>
           <TabsTrigger value="movements">Mouvements</TabsTrigger>
         </TabsList>
 

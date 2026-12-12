@@ -13,12 +13,12 @@ import { money } from "@/lib/numbers";
 import type { Order } from "@/lib/types";
 
 const statusLabels: Record<string, { label: string; variant: "default" | "secondary" | "success" | "warning" | "destructive" }> = {
-  PENDING: { label: "En attente", variant: "secondary" },
-  CONFIRMED: { label: "Confirmée", variant: "default" },
-  PREPARING: { label: "En préparation", variant: "warning" },
-  READY: { label: "Prête", variant: "success" },
-  DELIVERED: { label: "Livrée", variant: "success" },
-  CANCELLED: { label: "Annulée", variant: "destructive" },
+  PENDING: { label: "Pending", variant: "secondary" },
+  CONFIRMED: { label: "Confirmed", variant: "default" },
+  PREPARING: { label: "Preparing", variant: "warning" },
+  READY: { label: "Ready", variant: "success" },
+  DELIVERED: { label: "Delivered", variant: "success" },
+  CANCELLED: { label: "Cancelled", variant: "destructive" },
 };
 
 export default function CustomerOrdersPage() {
@@ -37,12 +37,12 @@ export default function CustomerOrdersPage() {
   }
 
   if (orders.length === 0) {
-    return <EmptyState icon={ShoppingBag} title="Aucune commande" description="Vous n'avez pas encore passé de commande." />;
+    return <EmptyState icon={ShoppingBag} title="No orders yet" description="You haven't placed an order yet." />;
   }
 
   return (
     <div>
-      <h2 className="text-xl font-semibold">Mes commandes</h2>
+      <h2 className="text-xl font-semibold">My orders</h2>
       <Card className="mt-4">
         {orders.map((order) => {
           const status = statusLabels[order.status] || statusLabels.PENDING;
@@ -54,7 +54,7 @@ export default function CustomerOrdersPage() {
                   <Badge variant={status.variant}>{status.label}</Badge>
                 </div>
                 <p className="mt-1 text-sm text-zinc-500">
-                  {new Date(order.createdAt).toLocaleDateString("fr-FR")} · {money(order.total)}
+                  {new Date(order.createdAt).toLocaleDateString("en-RW")} · {money(order.total)}
                 </p>
               </div>
               {order.receiptUrl && (
@@ -62,9 +62,9 @@ export default function CustomerOrdersPage() {
                   <a
                     href={order.receiptUrl}
                     download={"NEW-OPTION-TECH-" + (order.customer?.name || "CLIENT").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toUpperCase() + "-" + order.orderNumber + ".pdf"}
-                    aria-label={"Télécharger le reçu de la commande " + order.orderNumber}
+                    aria-label={"Download receipt for order " + order.orderNumber}
                   >
-                    <Download className="mr-1 h-4 w-4" /> Télécharger le reçu
+                    <Download className="mr-1 h-4 w-4" /> Download receipt
                   </a>
                 </Button>
               )}

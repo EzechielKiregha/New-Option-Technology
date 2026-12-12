@@ -1,6 +1,6 @@
 export function money(value: unknown): string {
   const num = Number(value);
-  return new Intl.NumberFormat("fr-FR", {
+  return new Intl.NumberFormat("en-RW", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(num) + " RWF";

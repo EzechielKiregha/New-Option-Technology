@@ -100,7 +100,7 @@ function ShopContent() {
   const FiltersContent = () => (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium">Catégorie</p>
+        <p className="text-sm font-medium">Category</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button
             onClick={() => {
@@ -109,7 +109,7 @@ function ShopContent() {
             }}
             className={`rounded-full border px-3 py-1.5 text-sm transition ${!resolvedCategoryId ? "border-zinc-900 bg-amber-600 text-white shadow-sm dark:border-amber-500 dark:bg-amber-500 dark:text-white" : "hover:border-zinc-400"}`}
           >
-            Tous
+            All
           </button>
           {categories.map((cat) => (
             <button
@@ -133,20 +133,20 @@ function ShopContent() {
           </SelectTrigger>
           <SelectContent className="text-amber-600 dark:text-zinc-100">
             <SelectItem value="newest" className="dark:hover:text-amber-500">
-              Plus récents
+              Newest
             </SelectItem>
             <SelectItem value="price_asc" className="dark:hover:text-amber-500">
-              Prix croissant
+              Price: low to high
             </SelectItem>
             <SelectItem value="price_desc" className="dark:hover:text-amber-500">
-              Prix décroissant
+              Price: high to low
             </SelectItem>
           </SelectContent>
         </Select>
       </div>
       {hasFilters && (
         <Button variant="ghost" size="sm" onClick={clearFilters}>
-          <X className="mr-1 h-3 w-3" /> Effacer les filtres
+          <X className="mr-1 h-3 w-3" /> Clear filters
         </Button>
       )}
     </div>
@@ -159,16 +159,16 @@ function ShopContent() {
         <div className="flex flex-col gap-5 border-b pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-zinc-500">
-              Catalogue
+              Catalog
             </p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-              Boutique
+              Shop
             </h1>
           </div>
           <div className="relative w-full lg:max-w-sm">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
             <Input
-              placeholder="Rechercher un produit..."
+              placeholder="Search products..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-10"
@@ -179,7 +179,7 @@ function ShopContent() {
         <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
           {/* Desktop filters */}
           <aside className="hidden rounded-3xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/80 lg:block">
-            <h2 className="font-semibold">Filtres</h2>
+            <h2 className="font-semibold">Filters</h2>
             <div className="mt-5">
               <FiltersContent />
             </div>
@@ -194,12 +194,12 @@ function ShopContent() {
               >
                 <SheetTrigger asChild>
                   <Button variant="outline" size="sm">
-                    <SlidersHorizontal className="mr-2 h-4 w-4" /> Filtres
+                    <SlidersHorizontal className="mr-2 h-4 w-4" /> Filters
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left">
                   <SheetHeader>
-                    <SheetTitle>Filtres</SheetTitle>
+                    <SheetTitle>Filters</SheetTitle>
                   </SheetHeader>
                   <div className="mt-6">
                     <FiltersContent />
@@ -207,7 +207,7 @@ function ShopContent() {
                 </SheetContent>
               </Sheet>
               <p className="text-sm text-zinc-500">
-                {products.length} produit{products.length !== 1 ? "s" : ""}
+                {products.length} {products.length !== 1 ? "products" : "product"}
               </p>
             </div>
 
@@ -224,9 +224,9 @@ function ShopContent() {
               </div>
             ) : products.length === 0 ? (
               <div className="py-20 text-center">
-                <p className="text-lg font-medium">Aucun produit trouvé</p>
+                <p className="text-lg font-medium">No products found</p>
                 <p className="mt-1 text-sm text-zinc-500">
-                  Essayez d&apos;ajuster vos filtres
+                  Try adjusting your filters
                 </p>
                 {hasFilters && (
                   <Button
@@ -235,7 +235,7 @@ function ShopContent() {
                     className="mt-4"
                     onClick={clearFilters}
                   >
-                    Effacer les filtres
+                    Clear filters
                   </Button>
                 )}
               </div>

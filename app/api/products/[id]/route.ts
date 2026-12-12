@@ -9,7 +9,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
       where: { id },
       include: { category: true },
     });
-    if (!product) return notFound("Produit introuvable");
+    if (!product) return notFound("Product not found");
     return ok(product);
   } catch (error) {
     return fail(error, 500);

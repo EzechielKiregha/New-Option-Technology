@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     to.setHours(23, 59, 59, 999);
 
     if (isNaN(from.getTime()) || isNaN(to.getTime())) {
-      return fail(new Error("Dates invalides"), 400);
+      return fail(new Error("Invalid dates"), 400);
     }
 
     // ─── Fetch sales ───────────────────────────────────────────
@@ -89,44 +89,44 @@ export async function GET(request: Request) {
     });
 
     const formatMoney = (v: number) =>
-      v.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " RWF";
+      v.toLocaleString("en-RW", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " RWF";
 
     // ─── PDF export ────────────────────────────────────────────
     if (pdf) {
-      const fromStr = from.toLocaleDateString("fr-FR");
-      const toStr = to.toLocaleDateString("fr-FR");
+      const fromStr = from.toLocaleDateString("en-RW");
+      const toStr = to.toLocaleDateString("en-RW");
 
       const sections: ContentSection[] = [
         {
-          title: "Resume",
+          title: "Summary",
           type: "keyValue",
           data: {
-            "Periode :": `${fromStr} - ${toStr}`,
-            "Revenu total :": formatMoney(totalRevenue),
-            "Ventes (POS) :": formatMoney(salesRevenue),
-            "Commandes (en ligne) :": formatMoney(ordersRevenue),
-            "Nombre de ventes :": String(sales.length),
-            "Nombre de commandes :": String(orders.length),
-            "Panier moyen :": formatMoney(
+            "Period:": `${fromStr} - ${toStr}`,
+            "Total revenue:": formatMoney(totalRevenue),
+            "POS sales:": formatMoney(salesRevenue),
+            "Online orders:": formatMoney(ordersRevenue),
+            "Number of sales:": String(sales.length),
+            "Number of orders:": String(orders.length),
+            "Average order value:": formatMoney(
               totalRevenue / Math.max(sales.length + orders.length, 1),
             ),
           },
         },
         {
-          title: "Revenus mensuels",
+          title: "Monthly revenue",
           type: "table",
           data: {
-            headers: ["Mois", "Revenu"],
+            headers: ["Month", "Revenue"],
             rows: Object.entries(monthlyBreakdown)
               .sort(([a], [b]) => a.localeCompare(b))
               .map(([month, revenue]) => [month, formatMoney(revenue)]),
           },
         },
         {
-          title: "Revenus par categorie",
+          title: "Revenue by category",
           type: "table",
           data: {
-            headers: ["Categorie", "Revenu"],
+            headers: ["Category", "Revenue"],
             rows: Object.entries(categoryBreakdown).map(([cat, rev]) => [
               cat,
               formatMoney(rev),
@@ -134,18 +134,18 @@ export async function GET(request: Request) {
           },
         },
         {
-          title: "Produits les plus vendus",
+          title: "Top-selling products",
           type: "table",
           data: {
-            headers: ["Produit", "Quantite vendue"],
+            headers: ["Product", "Quantity sold"],
             rows: topProducts.map(([name, qty]) => [name, String(qty)]),
           },
         },
         {
-          title: "Modes de paiement (POS)",
+          title: "Payment methods (POS)",
           type: "table",
           data: {
-            headers: ["Mode", "Montant"],
+            headers: ["Method", "Amount"],
             rows: Object.entries(paymentMethods).map(([method, amount]) => [
               method,
               formatMoney(amount),
@@ -156,14 +156,14 @@ export async function GET(request: Request) {
 
       const pdfBuffer = await generateReportPdf(
         sections,
-        "Rapport de revenus",
-        `${fromStr} au ${toStr}`,
+        "Revenue report",
+        `${fromStr} to ${toStr}`,
       );
 
       return new NextResponse(new Uint8Array(pdfBuffer), {
         headers: {
           "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="rapport-revenus-${fromParam}-${toParam}.pdf"`,
+          "Content-Disposition": `attachment; filename="revenue-report-${fromParam}-${toParam}.pdf"`,
         },
       });
     }

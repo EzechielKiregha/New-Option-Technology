@@ -39,8 +39,8 @@ export async function POST(request: Request) {
 
       for (const item of payload.items) {
         const product = productMap.get(item.productId);
-        if (!product) throw new Error("Produit introuvable");
-        if (product.stock < item.quantity) throw new Error(`Stock insuffisant pour ${product.name}`);
+        if (!product) throw new Error("Product not found");
+        if (product.stock < item.quantity) throw new Error(`Insufficient stock for ${product.name}`);
         subtotal += Number(product.price) * item.quantity;
       }
 
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
           items: {
             create: payload.items.map((item) => {
               const product = productMap.get(item.productId);
-              if (!product) throw new Error("Produit introuvable");
+              if (!product) throw new Error("Product not found");
               return { productId: item.productId, quantity: item.quantity, price: product.price };
             }),
           },
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
     try {
       const receiptUrl = await createReceipt({
         number: sale.saleNumber,
-        title: "Recu de vente",
+        title: "Sales receipt",
         customerName: sale.customerName,
         paymentMethod: sale.paymentMethod,
         total: money(sale.total),

@@ -33,12 +33,12 @@ const STATUS_MAP: Record<
     label: string;
   }
 > = {
-  PENDING: { variant: "secondary", label: "En attente" },
-  CONFIRMED: { variant: "default", label: "Confirmee" },
-  PREPARING: { variant: "warning", label: "En preparation" },
-  READY: { variant: "success", label: "Prete" },
-  DELIVERED: { variant: "success", label: "Livree" },
-  CANCELLED: { variant: "destructive", label: "Annulee" },
+  PENDING: { variant: "secondary", label: "Pending" },
+  CONFIRMED: { variant: "default", label: "Confirmed" },
+  PREPARING: { variant: "warning", label: "Preparing" },
+  READY: { variant: "success", label: "Ready" },
+  DELIVERED: { variant: "success", label: "Delivered" },
+  CANCELLED: { variant: "destructive", label: "Cancelled" },
 };
 
 export default function AdminDashboardPage() {
@@ -61,9 +61,9 @@ export default function AdminDashboardPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Tableau de bord</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
           <p className="text-sm text-zinc-500">
-            Vue synthetique des ventes, commandes, clients et produits.
+            Overview of sales, orders, customers, and products.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -95,7 +95,7 @@ export default function AdminDashboardPage() {
 
   // Sales chart data (last 7 sales)
   const salesByDay = recentSales.slice(-7).map((sale) => ({
-    date: new Date(sale.createdAt).toLocaleDateString("fr-FR", {
+    date: new Date(sale.createdAt).toLocaleDateString("en-RW", {
       weekday: "short",
       day: "numeric",
     }),
@@ -117,12 +117,12 @@ export default function AdminDashboardPage() {
         <div className="relative flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-amber-300"><Trophy className="size-4" /> NEW OPTION TECH · ADMIN</p>
-            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Le terrain de votre boutique</h1>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-300">Suivez les ventes, gardez un œil sur les commandes et préparez la prochaine journée de match.</p>
+            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Your store at a glance</h1>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-300">Track sales, manage orders, and keep your store running smoothly.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button asChild className="bg-amber-500 text-white hover:bg-amber-400"><Link href="/admin/pos">Ouvrir la caisse <ArrowRight className="size-4" /></Link></Button>
-            <Button asChild variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"><Link href="/admin/products">Gérer les produits <Package className="size-4" /></Link></Button>
+            <Button asChild className="bg-amber-500 text-white hover:bg-amber-400"><Link href="/admin/pos">Open point of sale <ArrowRight className="size-4" /></Link></Button>
+            <Button asChild variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"><Link href="/admin/products">Manage products <Package className="size-4" /></Link></Button>
           </div>
         </div>
       </section>
@@ -130,30 +130,30 @@ export default function AdminDashboardPage() {
       {/* Stat cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
-          title="Revenus confirmés"
+          title="Confirmed revenue"
           value={money(data?.revenue ?? 0)}
           icon={DollarSign}
-          description="Ventes POS + commandes confirmées"
+          description="POS sales + confirmed orders"
         />
         <StatCard
-          title="À confirmer"
+          title="Awaiting confirmation"
           value={money(data?.pendingOrderRevenue ?? 0)}
           icon={Clock}
-          description={String(data?.pendingOrders ?? 0) + " commande(s) · exclues des revenus"}
+          description={String(data?.pendingOrders ?? 0) + " order(s) · excluded from revenue"}
         />
         <StatCard
-          title="Commandes"
+          title="Orders"
           value={String(data?.orders ?? 0)}
           icon={ShoppingCart}
-          description={String(data?.pendingOrders ?? 0) + " en attente de confirmation"}
+          description={String(data?.pendingOrders ?? 0) + " awaiting confirmation"}
         />
         <StatCard
-          title="Clients"
+          title="Customers"
           value={String(data?.customers ?? 0)}
           icon={Users}
         />
         <StatCard
-          title="Produits"
+          title="Products"
           value={String(data?.products ?? 0)}
           icon={Package}
         />
@@ -164,12 +164,12 @@ export default function AdminDashboardPage() {
         {/* Sales chart */}
         <Card>
           <CardHeader>
-            <CardTitle>Tendance des ventes</CardTitle>
+            <CardTitle>Sales trend</CardTitle>
           </CardHeader>
           <CardContent>
             {salesByDay.length === 0 ? (
               <p className="py-8 text-center text-sm text-zinc-500">
-                Aucune vente recente
+                No recent sales
               </p>
             ) : (
               <div className="flex h-56 items-end gap-3">
@@ -203,12 +203,12 @@ export default function AdminDashboardPage() {
         {/* Order status breakdown */}
         <Card>
           <CardHeader>
-            <CardTitle>Repartition des commandes</CardTitle>
+            <CardTitle>Order status breakdown</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {Object.entries(statusCounts).length === 0 ? (
               <p className="py-8 text-center text-sm text-zinc-500">
-                Aucune commande
+                No orders
               </p>
             ) : (
               Object.entries(statusCounts).map(([status, count]) => {
@@ -242,23 +242,23 @@ export default function AdminDashboardPage() {
         {/* Recent orders */}
         <Card className="rounded-3xl border-white/80 p-0 shadow-sm shadow-zinc-900/[0.04] dark:border-zinc-800">
           <div className="p-5 pb-0">
-            <h2 className="text-lg font-semibold">Commandes recentes</h2>
+            <h2 className="text-lg font-semibold">Recent orders</h2>
           </div>
           <div className="overflow-x-auto p-5">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b text-left text-zinc-500">
-                  <th className="pb-3 font-medium">N Commande</th>
-                  <th className="pb-3 font-medium">Client</th>
+                  <th className="pb-3 font-medium">Order #</th>
+                  <th className="pb-3 font-medium">Customer</th>
                   <th className="pb-3 font-medium">Total</th>
-                  <th className="pb-3 font-medium">Statut</th>
+                  <th className="pb-3 font-medium">Status</th>
                 </tr>
               </thead>
               <tbody>
                 {(!recentOrders || recentOrders.length === 0) && (
                   <tr>
                     <td colSpan={4} className="py-6 text-center text-zinc-400">
-                      Aucune commande recente
+                      No recent orders
                     </td>
                   </tr>
                 )}
@@ -288,24 +288,24 @@ export default function AdminDashboardPage() {
         {/* Recent sales */}
         <Card className="rounded-3xl border-white/80 p-0 shadow-sm shadow-zinc-900/[0.04] dark:border-zinc-800">
           <div className="p-5 pb-0">
-            <h2 className="text-lg font-semibold">Ventes recentes</h2>
+            <h2 className="text-lg font-semibold">Recent sales</h2>
           </div>
           <div className="overflow-x-auto p-5">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b text-left text-zinc-500">
-                  <th className="pb-3 font-medium">N Vente</th>
-                  <th className="pb-3 font-medium">Client</th>
+                  <th className="pb-3 font-medium">Sale #</th>
+                  <th className="pb-3 font-medium">Customer</th>
                   <th className="pb-3 font-medium">Total</th>
-                  <th className="pb-3 font-medium">Paiement</th>
-                  <th className="pb-3 font-medium text-right">Reçu</th>
+                  <th className="pb-3 font-medium">Payment</th>
+                  <th className="pb-3 font-medium text-right">Receipt</th>
                 </tr>
               </thead>
               <tbody>
                 {(!recentSales || recentSales.length === 0) && (
                   <tr>
                     <td colSpan={5} className="py-6 text-center text-zinc-400">
-                      Aucune vente recente
+                      No recent sales
                     </td>
                   </tr>
                 )}
@@ -349,12 +349,12 @@ export default function AdminDashboardPage() {
       <Separator />
       <Card>
         <CardHeader>
-          <CardTitle>Exporter le rapport de revenus</CardTitle>
+          <CardTitle>Export revenue report</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-500">Du</label>
+              <label className="text-xs font-medium text-zinc-500">From</label>
               <Input
                 type="date"
                 value={reportFrom}
@@ -362,7 +362,7 @@ export default function AdminDashboardPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-500">Au</label>
+              <label className="text-xs font-medium text-zinc-500">To</label>
               <Input
                 type="date"
                 value={reportTo}
@@ -376,7 +376,7 @@ export default function AdminDashboardPage() {
                 rel="noopener noreferrer"
               >
                 <Download className="mr-2 h-4 w-4" />
-                Telecharger PDF
+                Download PDF
               </a>
             </Button>
           </div>

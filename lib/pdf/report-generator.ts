@@ -33,7 +33,7 @@ export async function generateReportPdf(
 
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
-  doc.text(`Periode : ${dateRange}`, PAGE_WIDTH / 2, yPos, { align: "center" });
+  doc.text(`Period: ${dateRange}`, PAGE_WIDTH / 2, yPos, { align: "center" });
   yPos += 12;
 
   // ─── Sections ────────────────────────────────────────────────
@@ -110,10 +110,10 @@ export async function generateReportPdf(
     doc.setFontSize(8);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(120, 120, 120);
-    doc.text("NEW OPTION TECH - Rapport de revenus", MARGIN, PAGE_HEIGHT - 15);
+    doc.text("NEW OPTION TECH - Revenue report", MARGIN, PAGE_HEIGHT - 15);
     doc.text(`Page ${i} / ${pageCount}`, PAGE_WIDTH / 2, PAGE_HEIGHT - 15, { align: "center" });
     doc.text(
-      `Genere le ${new Date().toLocaleDateString("fr-FR")}`,
+      `Generated ${new Date().toLocaleDateString("en-RW")}`,
       PAGE_WIDTH - MARGIN,
       PAGE_HEIGHT - 15,
       { align: "right" },

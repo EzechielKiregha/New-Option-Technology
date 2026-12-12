@@ -8,10 +8,10 @@ import { sendEmail } from "@/lib/send-email";
 import { WelcomeEmail } from "@/emails/WelcomeEmail";
 
 const registerSchema = z.object({
-  name: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
-  phone: z.string().min(6, "Numéro de téléphone invalide"),
-  email: z.string().email("Email invalide").optional(),
-  password: z.string().min(6, "Le mot de passe doit contenir au moins 6 caractères"),
+  name: z.string().min(2, "Name must be at least 2 characters long."),
+  phone: z.string().min(6, "Enter a valid phone number."),
+  email: z.string().email("Enter a valid email address.").optional(),
+  password: z.string().min(6, "Password must be at least 6 characters long."),
 });
 
 export async function POST(req: NextRequest) {
@@ -22,14 +22,14 @@ export async function POST(req: NextRequest) {
     // Check if phone already exists
     const existingPhone = await prisma.user.findUnique({ where: { phone: data.phone } });
     if (existingPhone) {
-      return fail(new Error("Ce numéro de téléphone est déjà utilisé"), 409);
+      return fail(new Error("This phone number is already in use."), 409);
     }
 
     // Check if email already exists
     if (data.email) {
       const existingEmail = await prisma.user.findUnique({ where: { email: data.email.toLowerCase() } });
       if (existingEmail) {
-        return fail(new Error("Cet email est déjà utilisé"), 409);
+        return fail(new Error("This email address is already in use."), 409);
       }
     }
 
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
     // Fire-and-forget welcome email
     if (data.email) {
       render(WelcomeEmail({ userName: data.name }))
-        .then((html) => sendEmail(data.email!, "Bienvenue chez NEW OPTION TECH", html))
+        .then((html) => sendEmail(data.email!, "Welcome to NEW OPTION TECH", html))
         .catch((err) => console.error("[EMAIL] Welcome email error:", err));
     }
 

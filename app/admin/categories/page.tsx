@@ -75,11 +75,11 @@ export default function CategoriesPage() {
   function handleImageFile(file?: File) {
     if (!file) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      toast({ title: "Format non pris en charge", description: "Choisissez une image JPG, PNG ou WEBP.", variant: "destructive" });
+      toast({ title: "Unsupported format", description: "Choose a JPG, PNG, or WEBP image.", variant: "destructive" });
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      toast({ title: "Image trop volumineuse", description: "La taille maximale est de 5 MB.", variant: "destructive" });
+      toast({ title: "Image too large", description: "The maximum file size is 5 MB.", variant: "destructive" });
       return;
     }
     setImageFile(file);
@@ -96,7 +96,7 @@ export default function CategoriesPage() {
       form.setValue("image", url, { shouldValidate: true });
       setImageUrlInput("");
     } catch {
-      toast({ title: "URL invalide", description: "Saisissez une URL d’image valide.", variant: "destructive" });
+      toast({ title: "Invalid URL", description: "Enter a valid image URL.", variant: "destructive" });
     }
   }
 
@@ -124,16 +124,16 @@ export default function CategoriesPage() {
       const payload = { ...values, image };
       if (editing) {
         await updateCategory.mutateAsync({ id: editing.id, data: payload });
-        toast({ title: "Catégorie mise à jour" });
+        toast({ title: "Category updated" });
       } else {
         await createCategory.mutateAsync(payload);
-        toast({ title: "Catégorie créée" });
+        toast({ title: "Category created" });
       }
       setDialogOpen(false);
       setEditing(null);
       setImageFile(null);
     } catch {
-      toast({ title: "Erreur", description: "Une erreur est survenue lors de l’enregistrement de la catégorie.", variant: "destructive" });
+      toast({ title: "Error", description: "Unable to save the category.", variant: "destructive" });
     } finally {
       setIsUploading(false);
     }
@@ -143,10 +143,10 @@ export default function CategoriesPage() {
     if (!deleteTarget) return;
     try {
       await deleteCategory.mutateAsync(deleteTarget.id);
-      toast({ title: "Catégorie supprimée" });
+      toast({ title: "Category deleted" });
       setDeleteTarget(null);
     } catch {
-      toast({ title: "Erreur", description: "Impossible de supprimer cette catégorie.", variant: "destructive" });
+      toast({ title: "Error", description: "Unable to delete this category.", variant: "destructive" });
     }
   }
 
@@ -161,15 +161,15 @@ export default function CategoriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Catégories</h1>
-        <p className="text-sm text-zinc-500">Organisez le catalogue par familles de produits.</p>
+        <h1 className="text-2xl font-bold tracking-tight">Categories</h1>
+        <p className="text-sm text-zinc-500">Organize your catalog into product groups.</p>
       </div>
 
       {/* Toolbar */}
       <div className="flex justify-end">
         <Button onClick={openCreate}>
           <Plus className="mr-2 h-4 w-4" />
-          Ajouter une catégorie
+          Add category
         </Button>
       </div>
 
@@ -185,12 +185,12 @@ export default function CategoriesPage() {
       ) : !categories || categories.length === 0 ? (
         <EmptyState
           icon={Tags}
-          title="Aucune catégorie"
-          description="Commencez par ajouter votre première catégorie."
+          title="No categories yet"
+          description="Add your first category to get started."
         >
           <Button onClick={openCreate}>
             <Plus className="mr-2 h-4 w-4" />
-            Ajouter une catégorie
+            Add category
           </Button>
         </EmptyState>
       ) : (
@@ -199,7 +199,7 @@ export default function CategoriesPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b text-left text-zinc-500">
-                  <th className="px-5 py-3 font-medium">Catégorie</th>
+                  <th className="px-5 py-3 font-medium">Category</th>
                   <th className="px-5 py-3 font-medium">Identifiant</th>
                   <th className="px-5 py-3 font-medium text-right">Actions</th>
                 </tr>
@@ -231,11 +231,11 @@ export default function CategoriesPage() {
       <Dialog open={dialogOpen} onOpenChange={(open) => { setDialogOpen(open); if (!open) setEditing(null); }}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>{editing ? "Modifier la catégorie" : "Ajouter une catégorie"}</DialogTitle>
+            <DialogTitle>{editing ? "Edit category" : "Add category"}</DialogTitle>
           </DialogHeader>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="cat-name">Nom</Label>
+              <Label htmlFor="cat-name">Name</Label>
               <Input id="cat-name" {...form.register("name")} />
               {form.formState.errors.name && <p className="text-xs text-red-500">{form.formState.errors.name.message}</p>}
             </div>
@@ -247,25 +247,25 @@ export default function CategoriesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label>Image de la catégorie (optionnel)</Label>
-              <p className="text-xs text-muted-foreground">JPG, PNG ou WEBP — max 5 MB. Vous pouvez aussi ajouter une URL.</p>
+              <Label>Category image (optional)</Label>
+              <p className="text-xs text-muted-foreground">JPG, PNG, or WEBP — max 5 MB. You can also add an image URL.</p>
               <Tabs defaultValue="upload" className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="upload"><ImageIcon className="mr-1.5 size-3.5" />Uploader</TabsTrigger>
+                  <TabsTrigger value="upload"><ImageIcon className="mr-1.5 size-3.5" />Upload</TabsTrigger>
                   <TabsTrigger value="url"><Link2 className="mr-1.5 size-3.5" />URL</TabsTrigger>
                 </TabsList>
                 <TabsContent value="upload" className="mt-3">
                   <div className="flex items-center gap-3">
                     {imageFile && (
                       <div className="group relative size-24 shrink-0 overflow-hidden rounded-lg border">
-                        <Image src={imagePreview ?? ""} alt="Aperçu de la catégorie" fill unoptimized className="object-cover" />
-                        <button type="button" onClick={handleRemoveImage} aria-label="Supprimer l’image" className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-black/65 text-white opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100"><X className="size-3.5" /></button>
+                        <Image src={imagePreview ?? ""} alt="Category preview" fill unoptimized className="object-cover" />
+                        <button type="button" onClick={handleRemoveImage} aria-label="Remove image" className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-black/65 text-white opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100"><X className="size-3.5" /></button>
                         {isUploading && imageFile instanceof File && <div className="absolute inset-0 grid place-items-center bg-black/40"><div className="size-5 animate-spin rounded-full border-2 border-white border-t-transparent" /></div>}
                       </div>
                     )}
                     {!imageFile && (
                       <button type="button" onClick={() => imageInputRef.current?.click()} disabled={isUploading} className="grid size-24 shrink-0 place-items-center rounded-lg border-2 border-dashed border-amber-400/60 text-muted-foreground transition hover:border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/20 disabled:cursor-not-allowed disabled:opacity-50">
-                        <span className="flex flex-col items-center gap-1"><ImageIcon className="size-5" /><span className="text-[11px]">Ajouter</span></span>
+                        <span className="flex flex-col items-center gap-1"><ImageIcon className="size-5" /><span className="text-[11px]">Add image</span></span>
                       </button>
                     )}
                     {imageFile && <p className="min-w-0 break-all text-xs text-muted-foreground">{imageFile instanceof File ? imageFile.name : imageFile}</p>}
@@ -277,7 +277,7 @@ export default function CategoriesPage() {
                     <Input className="min-w-0 flex-1" placeholder="https://example.com/image.jpg" value={imageUrlInput} onChange={(event) => setImageUrlInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); handleAddImageUrl(); } }} />
                     <Button type="button" variant="outline" size="sm" onClick={handleAddImageUrl}><Plus className="size-4" /></Button>
                   </div>
-                  {typeof imageFile === "string" && imageFile && <div className="mt-2 flex min-w-0 items-center gap-2 text-xs text-zinc-500"><span title={imageFile} className="min-w-0 flex-1 truncate">{imageFile}</span><button type="button" onClick={handleRemoveImage} aria-label="Supprimer l’URL" className="shrink-0 text-red-500 hover:text-red-700"><X className="size-3.5" /></button></div>}
+                  {typeof imageFile === "string" && imageFile && <div className="mt-2 flex min-w-0 items-center gap-2 text-xs text-zinc-500"><span title={imageFile} className="min-w-0 flex-1 truncate">{imageFile}</span><button type="button" onClick={handleRemoveImage} aria-label="Remove URL" className="shrink-0 text-red-500 hover:text-red-700"><X className="size-3.5" /></button></div>}
                 </TabsContent>
               </Tabs>
               {form.formState.errors.image && <p className="text-xs text-red-500">{form.formState.errors.image.message}</p>}
@@ -285,10 +285,10 @@ export default function CategoriesPage() {
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => { setDialogOpen(false); setEditing(null); }}>
-                Annuler
+                Cancel
               </Button>
               <Button type="submit" disabled={createCategory.isPending || updateCategory.isPending || isUploading}>
-                {isUploading ? "Téléversement…" : editing ? "Enregistrer" : "Créer"}
+                {isUploading ? "Uploading…" : editing ? "Save changes" : "Create category"}
               </Button>
             </DialogFooter>
           </form>
@@ -299,9 +299,9 @@ export default function CategoriesPage() {
       <ConfirmDialog
         open={!!deleteTarget}
         onOpenChange={(open) => { if (!open) setDeleteTarget(null); }}
-        title="Supprimer la catégorie"
-        description={`Voulez-vous vraiment supprimer « ${deleteTarget?.name} » ? Cette action est irréversible.`}
-        confirmLabel="Supprimer"
+        title="Delete category"
+        description={`Are you sure you want to delete “${deleteTarget?.name}”? This action cannot be undone.`}
+        confirmLabel="Delete"
         variant="destructive"
         loading={deleteCategory.isPending}
         onConfirm={handleDelete}

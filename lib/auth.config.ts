@@ -12,8 +12,8 @@ export const authConfig: NextAuthConfig = {
     Credentials({
       name: "credentials",
       credentials: {
-        login: { label: "Email ou téléphone", type: "text" },
-        password: { label: "Mot de passe", type: "password" },
+        login: { label: "Email or phone", type: "text" },
+        password: { label: "Password", type: "password" },
       },
       // authorize is defined in the full auth.ts (not here — Edge can't use Prisma)
       authorize: () => null,

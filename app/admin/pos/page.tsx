@@ -45,7 +45,7 @@ import type { PaymentMethod, Sale } from "@/lib/types";
 
 // ─── Payment method labels ──────────────────────────────────────────
 const PAYMENT_METHODS: { value: PaymentMethod; label: string }[] = [
-  { value: "CASH", label: "Espèces" },
+  { value: "CASH", label: "Cash" },
   { value: "MOBILE_MONEY", label: "Mobile Money" },
   { value: "CARD", label: "Carte" },
   { value: "BANK_TRANSFER", label: "Virement" },
@@ -111,8 +111,8 @@ export default function PosPage() {
   async function handleCompleteSale() {
     if (items.length === 0) {
       toast({
-        title: "Panier vide",
-        description: "Ajoutez des articles avant de finaliser.",
+        title: "Cart is empty",
+        description: "Add products before completing the sale.",
         variant: "destructive",
       });
       return;
@@ -131,8 +131,8 @@ export default function PosPage() {
       {
         onSuccess: (sale) => {
           toast({
-            title: "Vente finalisée !",
-            description: `Vente ${sale.saleNumber} — ${money(sale.total)}`,
+            title: "Sale completed!",
+            description: `Sale ${sale.saleNumber} — ${money(sale.total)}`,
           });
           clearSale();
           setCustomerName("");
@@ -141,8 +141,8 @@ export default function PosPage() {
         },
         onError: () => {
           toast({
-            title: "Erreur",
-            description: "Impossible de finaliser la vente. Réessayez.",
+            title: "Error",
+            description: "Unable to complete the sale. Please try again.",
             variant: "destructive",
           });
         },
@@ -154,10 +154,10 @@ export default function PosPage() {
   const cartContent = (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-1 pb-4">
-        <h2 className="text-lg font-semibold">Vente en cours</h2>
+        <h2 className="text-lg font-semibold">Current sale</h2>
         {items.length > 0 && (
           <Badge variant="secondary">
-            {itemCount} article{itemCount > 1 ? "s" : ""}
+            {itemCount} {itemCount !== 1 ? "items" : "item"}
           </Badge>
         )}
       </div>
@@ -165,7 +165,7 @@ export default function PosPage() {
       {items.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-zinc-400">
           <ShoppingCart className="h-12 w-12 stroke-1" />
-          <p className="text-sm">Aucun article dans le panier</p>
+          <p className="text-sm">Your cart is empty</p>
         </div>
       ) : (
         <>
@@ -230,7 +230,7 @@ export default function PosPage() {
             {/* Discount */}
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-500">
-                Remise (RWF)
+                Discount (RWF)
               </label>
               <Input
                 type="number"
@@ -246,12 +246,12 @@ export default function PosPage() {
             {/* Totals */}
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-zinc-500">Sous-total</span>
+                <span className="text-zinc-500">Subtotal</span>
                 <span className="font-medium">{money(subtotal)}</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-red-600">
-                  <span>Remise</span>
+                  <span>Discount</span>
                   <span>-{money(discount)}</span>
                 </div>
               )}
@@ -267,7 +267,7 @@ export default function PosPage() {
             {/* Payment method */}
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-500">
-                Mode de paiement
+                Payment method
               </label>
               <Select
                 value={paymentMethod}
@@ -289,10 +289,10 @@ export default function PosPage() {
             {/* Customer name */}
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-500">
-                Nom du client (optionnel)
+                Customer name (optional)
               </label>
               <Input
-                placeholder="Ex: Jean Mutombo"
+                placeholder="e.g. Alex Johnson"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
               />
@@ -305,7 +305,7 @@ export default function PosPage() {
               onClick={handleCompleteSale}
               disabled={items.length === 0 || completeSale.isPending}
             >
-              {completeSale.isPending ? "Traitement..." : "Finaliser la vente"}
+              {completeSale.isPending ? "Processing..." : "Complete sale"}
             </Button>
           </div>
         </>
@@ -315,7 +315,7 @@ export default function PosPage() {
       {recentSales.length > 0 && (
         <div className="mt-6 border-t pt-4">
           <h3 className="text-sm font-semibold text-zinc-500 mb-3">
-            Dernières ventes
+            Recent sales
           </h3>
           <div className="space-y-2">
             {recentSales.map((sale) => (
@@ -326,7 +326,7 @@ export default function PosPage() {
                 <div className="min-w-0 flex-1">
                   <p className="font-medium truncate">{sale.saleNumber}</p>
                   <p className="text-zinc-400">
-                    {new Date(sale.createdAt).toLocaleDateString("fr-FR", {
+                    {new Date(sale.createdAt).toLocaleDateString("en-RW", {
                       day: "2-digit",
                       month: "short",
                       hour: "2-digit",
@@ -344,15 +344,15 @@ export default function PosPage() {
                     className="shrink-0 inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                   >
                     <Download className="size-3" />
-                    Reçu
+                    Receipt
                   </a>
                 ) : (
                   <button
                     onClick={() => {
                       generateReceipt.mutate(sale.id, {
-                        onSuccess: () => toast({ title: "Reçu généré" }),
+                        onSuccess: () => toast({ title: "Receipt generated" }),
                         onError: () =>
-                          toast({ title: "Erreur", variant: "destructive" }),
+                          toast({ title: "Error", variant: "destructive" }),
                       });
                     }}
                     disabled={generateReceipt.isPending}
@@ -363,7 +363,7 @@ export default function PosPage() {
                     ) : (
                       <FileText className="size-3" />
                     )}
-                    Générer
+                    Generate
                   </button>
                 )}
               </div>
@@ -386,9 +386,9 @@ export default function PosPage() {
           {/* Header */}
           <div className="border-b border-white/80 bg-white/80 px-4 py-4 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/80 sm:px-6">
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-bold tracking-tight">Caisse</h1>
+              <h1 className="text-xl font-bold tracking-tight">Point of sale</h1>
               <Badge variant="outline" className="hidden sm:inline-flex">
-                {filteredProducts.length} produit
+                {filteredProducts.length} product
                 {filteredProducts.length !== 1 ? "s" : ""}
               </Badge>
             </div>
@@ -397,7 +397,7 @@ export default function PosPage() {
             <div className="relative mt-3">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
               <Input
-                placeholder="Rechercher un produit..."
+                placeholder="Search products..."
                 className="pl-10"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -413,7 +413,7 @@ export default function PosPage() {
                   onClick={() => setCategoryFilter(null)}
                   className="shrink-0"
                 >
-                  Tous
+                  All products
                 </Button>
                 {categories.map((cat) => (
                   <Button
@@ -446,7 +446,7 @@ export default function PosPage() {
               ) : filteredProducts.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-3 py-20 text-zinc-400">
                   <Package className="h-12 w-12 stroke-1" />
-                  <p className="text-sm">Aucun produit trouvé</p>
+                  <p className="text-sm">No products found</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
@@ -476,16 +476,16 @@ export default function PosPage() {
                         <div className="relative">
                           <ProductImageCarousel images={product.images} alt={product.name} className="aspect-[4/3]" sizes="(max-width: 1024px) 50vw, 25vw" />
                           {inCart && <Badge className="absolute right-3 top-3 z-10 bg-amber-600 text-white">{inCart.quantity}×</Badge>}
-                          {outOfStock && <Badge variant="destructive" className="absolute left-3 top-3 z-10">Rupture</Badge>}
+                          {outOfStock && <Badge variant="destructive" className="absolute left-3 top-3 z-10">Out of stock</Badge>}
                         </div>
                         <div className="p-4">
                           <p className="truncate font-medium">{product.name}</p>
                           <p className="mt-1 text-lg font-bold text-amber-700 dark:text-amber-300">{money(product.price)}</p>
                           <div className="mt-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
                             {product.stock <= 5 ? (
-                              <Badge variant="secondary" className="text-xs">{product.stock} en stock</Badge>
+                              <Badge variant="secondary" className="text-xs">{product.stock} in stock</Badge>
                             ) : (
-                              <span className="text-xs text-zinc-400">{product.stock} en stock</span>
+                              <span className="text-xs text-zinc-400">{product.stock} in stock</span>
                             )}
                           </div>
                         </div>
@@ -518,12 +518,12 @@ export default function PosPage() {
                   {itemCount} — {money(total)}
                 </span>
               )}
-              {itemCount === 0 && <span>Panier</span>}
+              {itemCount === 0 && <span>Cart</span>}
             </Button>
           </SheetTrigger>
           <SheetContent side="bottom" className="h-[90dvh] rounded-t-3xl p-5 pb-[env(safe-area-inset-bottom)]">
             <SheetHeader className="sr-only">
-              <SheetTitle>Panier</SheetTitle>
+              <SheetTitle>Cart</SheetTitle>
             </SheetHeader>
             {cartContent}
           </SheetContent>

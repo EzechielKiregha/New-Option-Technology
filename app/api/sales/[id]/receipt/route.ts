@@ -12,7 +12,7 @@ export async function POST(_: Request, { params }: { params: Promise<{ id: strin
       include: { items: { include: { product: true } } },
     });
 
-    if (!sale) return notFound("Vente introuvable");
+    if (!sale) return notFound("Sale not found");
 
     if (sale.receiptUrl && sale.receiptUrl.startsWith('http')) {
       return ok({ receiptUrl: sale.receiptUrl });
@@ -20,7 +20,7 @@ export async function POST(_: Request, { params }: { params: Promise<{ id: strin
 
     const receiptUrl = await createReceipt({
       number: sale.saleNumber,
-      title: "Reçu de vente",
+      title: "Sales receipt",
       customerName: sale.customerName,
       paymentMethod: sale.paymentMethod,
       discount: Number(sale.discount),

@@ -10,8 +10,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Credentials({
       name: "credentials",
       credentials: {
-        login: { label: "Email ou téléphone", type: "text" },
-        password: { label: "Mot de passe", type: "password" },
+        login: { label: "Email or phone", type: "text" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
         if (!credentials?.login || !credentials?.password) return null;

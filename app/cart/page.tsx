@@ -19,9 +19,9 @@ export default function CartPage() {
       <main>
         <PublicHeader />
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-          <EmptyState icon={ShoppingBag} title="Votre panier est vide" description="Parcourez la boutique pour ajouter des articles.">
+            <EmptyState icon={ShoppingBag} title="Your cart is empty" description="Browse the shop to add products to your cart.">
             <Button asChild>
-              <Link href="/shop">Voir la boutique</Link>
+              <Link href="/shop">Browse the shop</Link>
             </Button>
           </EmptyState>
         </div>
@@ -34,9 +34,9 @@ export default function CartPage() {
       <PublicHeader />
       <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-semibold tracking-tight">Panier</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Your cart</h1>
           <Button variant="ghost" size="sm" onClick={clearCart}>
-            Vider le panier
+            Clear cart
           </Button>
         </div>
 
@@ -49,7 +49,7 @@ export default function CartPage() {
                   <div className="flex-1">
                     <p className="font-medium">{item.name}</p>
                     <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                      {money(item.price)} / pièce
+                      {money(item.price)} / item
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -73,10 +73,10 @@ export default function CartPage() {
           </Card>
 
           <Card className="h-fit p-5">
-            <h2 className="font-semibold">Résumé</h2>
+            <h2 className="font-semibold">Order summary</h2>
             <div className="mt-5 space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-zinc-500">Sous-total ({items.length} article{items.length !== 1 ? "s" : ""})</span>
+                <span className="text-zinc-500">Subtotal ({items.length} {items.length !== 1 ? "items" : "item"})</span>
                 <span>{money(subtotal)}</span>
               </div>
               <Separator />
@@ -86,7 +86,7 @@ export default function CartPage() {
               </div>
             </div>
             <Button className="mt-6 w-full" size="lg" asChild>
-              <Link href="/checkout">Passer au paiement</Link>
+              <Link href="/checkout">Proceed to checkout</Link>
             </Button>
           </Card>
         </div>

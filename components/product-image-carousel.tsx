@@ -68,7 +68,7 @@ export function ProductImageCarousel({
       onTouchEnd={handleTouchEnd}
       onClickCapture={handleClickCapture}
       aria-roledescription="carousel"
-      aria-label={"Images de " + alt}
+      aria-label={"Images of " + alt}
     >
       {imageList.length ? (
         <div
@@ -97,13 +97,13 @@ export function ProductImageCarousel({
         </div>
       )}
 
-      {href && <Link href={href} aria-label={"Voir " + alt} className="absolute inset-0 z-10" />}
+      {href && <Link href={href} aria-label={"View " + alt} className="absolute inset-0 z-10" />}
 
       {imageList.length > 1 && (
         <>
           <button
             type="button"
-            aria-label="Image précédente"
+            aria-label="Previous image"
             onClick={(event) => {
               event.preventDefault();
               event.stopPropagation();
@@ -115,7 +115,7 @@ export function ProductImageCarousel({
           </button>
           <button
             type="button"
-            aria-label="Image suivante"
+            aria-label="Next image"
             onClick={(event) => {
               event.preventDefault();
               event.stopPropagation();
@@ -130,7 +130,7 @@ export function ProductImageCarousel({
               <button
                 key={"dot-" + image + index}
                 type="button"
-                aria-label={"Afficher l’image " + (index + 1)}
+                aria-label={"Show image " + (index + 1)}
                 aria-current={index === activeIndex}
                 onClick={(event) => {
                   event.preventDefault();

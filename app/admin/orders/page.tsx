@@ -27,12 +27,12 @@ import {
 } from "lucide-react";
 
 const STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
-  { value: "PENDING", label: "En attente" },
-  { value: "CONFIRMED", label: "Confirmée" },
-  { value: "PREPARING", label: "En préparation" },
-  { value: "READY", label: "Prête" },
-  { value: "DELIVERED", label: "Livrée" },
-  { value: "CANCELLED", label: "Annulée" },
+  { value: "PENDING", label: "Pending" },
+  { value: "CONFIRMED", label: "Confirmed" },
+  { value: "PREPARING", label: "Preparing" },
+  { value: "READY", label: "Ready" },
+  { value: "DELIVERED", label: "Delivered" },
+  { value: "CANCELLED", label: "Cancelled" },
 ];
 
 const STATUS_BADGE: Record<
@@ -42,12 +42,12 @@ const STATUS_BADGE: Record<
     label: string;
   }
 > = {
-  PENDING: { variant: "secondary", label: "En attente" },
-  CONFIRMED: { variant: "default", label: "Confirmée" },
-  PREPARING: { variant: "warning", label: "En préparation" },
-  READY: { variant: "success", label: "Prête" },
-  DELIVERED: { variant: "success", label: "Livrée" },
-  CANCELLED: { variant: "destructive", label: "Annulée" },
+  PENDING: { variant: "secondary", label: "Pending" },
+  CONFIRMED: { variant: "default", label: "Confirmed" },
+  PREPARING: { variant: "warning", label: "Preparing" },
+  READY: { variant: "success", label: "Ready" },
+  DELIVERED: { variant: "success", label: "Delivered" },
+  CANCELLED: { variant: "destructive", label: "Cancelled" },
 };
 
 export default function OrdersPage() {
@@ -69,11 +69,11 @@ export default function OrdersPage() {
   async function handleStatusChange(orderId: string, status: OrderStatus) {
     try {
       await updateOrderStatus.mutateAsync({ id: orderId, status });
-      toast({ title: "Statut mis à jour" });
+      toast({ title: "Status updated" });
     } catch {
       toast({
-        title: "Erreur",
-        description: "Impossible de mettre à jour le statut.",
+        title: "Error",
+        description: "Unable to update the status.",
         variant: "destructive",
       });
     }
@@ -82,9 +82,9 @@ export default function OrdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Commandes</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Orders</h1>
         <p className="text-sm text-zinc-500">
-          Recherchez, filtrez et mettez à jour les statuts des commandes.
+          Search, filter, and update order statuses.
         </p>
       </div>
 
@@ -93,7 +93,7 @@ export default function OrdersPage() {
         <div className="relative max-w-sm flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <Input
-            placeholder="Rechercher une commande..."
+            placeholder="Search orders..."
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -110,10 +110,10 @@ export default function OrdersPage() {
           }}
         >
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Tous les statuts" />
+            <SelectValue placeholder="All statuses" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">Tous les statuts</SelectItem>
+            <SelectItem value="ALL">All statuses</SelectItem>
             {STATUS_OPTIONS.map((opt) => (
               <SelectItem key={opt.value} value={opt.value}>
                 {opt.label}
@@ -135,11 +135,11 @@ export default function OrdersPage() {
       ) : orders.length === 0 ? (
         <EmptyState
           icon={ShoppingCart}
-          title="Aucune commande"
+          title="No orders"
           description={
             search || statusFilter !== "ALL"
-              ? "Aucune commande ne correspond à vos critères."
-              : "Les commandes apparaîtront ici."
+              ? "No orders match your filters."
+              : "Orders will appear here."
           }
         />
       ) : (
@@ -148,10 +148,10 @@ export default function OrdersPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b text-left text-zinc-500">
-                  <th className="px-5 py-3 font-medium">Commande</th>
-                  <th className="px-5 py-3 font-medium">Client</th>
+                  <th className="px-5 py-3 font-medium">Order</th>
+                  <th className="px-5 py-3 font-medium">Customer</th>
                   <th className="px-5 py-3 font-medium">Total</th>
-                  <th className="px-5 py-3 font-medium">Statut</th>
+                  <th className="px-5 py-3 font-medium">Status</th>
                   <th className="px-5 py-3 font-medium">Date</th>
                   <th className="px-5 py-3 font-medium text-right">Actions</th>
                 </tr>
@@ -188,7 +188,7 @@ export default function OrdersPage() {
                         </Select>
                       </td>
                       <td className="px-5 py-3 text-zinc-500">
-                        {new Date(order.createdAt).toLocaleDateString("fr-FR")}
+                        {new Date(order.createdAt).toLocaleDateString("en-RW")}
                       </td>
                       <td className="px-5 py-3">
                         <div className="flex justify-end gap-1">
@@ -224,7 +224,7 @@ export default function OrdersPage() {
             onClick={() => setPage((p) => p - 1)}
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
-            Précédent
+            Previous
           </Button>
           <span className="text-sm text-zinc-500">
             Page {page} sur {totalPages}
@@ -235,7 +235,7 @@ export default function OrdersPage() {
             disabled={page >= totalPages}
             onClick={() => setPage((p) => p + 1)}
           >
-            Suivant
+            Next
             <ChevronRight className="ml-1 h-4 w-4" />
           </Button>
         </div>

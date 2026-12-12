@@ -18,7 +18,7 @@ export function paginated<T>(data: T[], total: number, page: number, pageSize: n
 export function fail(error: unknown, status = 400) {
   if (error instanceof ZodError) {
     return NextResponse.json(
-      { error: "Données invalides", details: error.flatten() },
+      { error: "Invalid data", details: error.flatten() },
       { status: 422 }
     );
   }
@@ -27,13 +27,13 @@ export function fail(error: unknown, status = 400) {
     return NextResponse.json({ error: error.message }, { status });
   }
 
-  return NextResponse.json({ error: "Erreur inattendue" }, { status: 500 });
+  return NextResponse.json({ error: "Unexpected error" }, { status: 500 });
 }
 
-export function notFound(message = "Ressource introuvable") {
+export function notFound(message = "Resource not found") {
   return NextResponse.json({ error: message }, { status: 404 });
 }
 
-export function unauthorized(message = "Non autorisé") {
+export function unauthorized(message = "Unauthorized") {
   return NextResponse.json({ error: message }, { status: 401 });
 }

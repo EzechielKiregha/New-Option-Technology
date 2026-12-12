@@ -29,7 +29,7 @@ export function AddToCartButton({ product }: Props) {
       { productId: product.id, name: product.name, price: product.price, image: product.image },
       quantity
     );
-    toast({ title: "Ajouté au panier", description: `${quantity}x ${product.name}` });
+    toast({ title: "Added to cart", description: `${quantity} × ${product.name}` });
   };
 
   const handleBuyNow = () => {
@@ -41,7 +41,7 @@ export function AddToCartButton({ product }: Props) {
     <div className="mt-8 space-y-4">
       {/* Quantity selector */}
       <div className="flex items-center gap-3">
-        <span className="text-sm font-medium">Quantité</span>
+        <span className="text-sm font-medium">Quantity</span>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="icon" className="h-9 w-9" onClick={() => setQuantity(Math.max(1, quantity - 1))}>
             <Minus className="h-4 w-4" />
@@ -56,11 +56,11 @@ export function AddToCartButton({ product }: Props) {
       <div className="flex flex-wrap gap-3">
         <Button size="lg" onClick={handleAdd} disabled={outOfStock}>
           <ShoppingBag className="mr-2 h-4 w-4" />
-          Ajouter au panier
+          Add to cart
         </Button>
         <Button size="lg" variant="outline" onClick={handleBuyNow} disabled={outOfStock}>
           <Zap className="mr-2 h-4 w-4" />
-          Acheter maintenant
+          Buy now
         </Button>
       </div>
     </div>

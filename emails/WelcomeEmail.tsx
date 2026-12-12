@@ -17,7 +17,7 @@ interface WelcomeEmailProps {
 export const WelcomeEmail = ({ userName }: WelcomeEmailProps) => (
   <Html>
     <Head />
-    <Preview>Bienvenue chez NEW OPTION TECH - Votre compte a ete cree</Preview>
+    <Preview>Welcome to NEW OPTION TECH — your account has been created</Preview>
     <Body
       style={{
         fontFamily: "Arial, Helvetica, sans-serif",
@@ -56,7 +56,7 @@ export const WelcomeEmail = ({ userName }: WelcomeEmailProps) => (
             NEW OPTION TECH
           </Text>
           <Text style={{ fontSize: "13px", margin: 0, opacity: 0.7 }}>
-            Votre boutique en ligne
+            Your online store
           </Text>
         </Section>
 
@@ -70,7 +70,7 @@ export const WelcomeEmail = ({ userName }: WelcomeEmailProps) => (
               margin: "0 0 16px",
             }}
           >
-            Bienvenue, {userName} !
+            Welcome, {userName}!
           </Heading>
 
           <Text
@@ -81,7 +81,7 @@ export const WelcomeEmail = ({ userName }: WelcomeEmailProps) => (
               margin: "0 0 16px",
             }}
           >
-            Votre compte NEW OPTION TECH a bien ete cree. Vous pouvez maintenant :
+            Your NEW OPTION TECH account is ready. You can now:
           </Text>
 
           <Text
@@ -93,13 +93,13 @@ export const WelcomeEmail = ({ userName }: WelcomeEmailProps) => (
               paddingLeft: "16px",
             }}
           >
-            &#8226; Parcourir notre catalogue de vetements et chaussures
+            &#8226; Browse our smartphones and accessories
             <br />
-            &#8226; Passer des commandes en ligne
+            &#8226; Place orders online
             <br />
-            &#8226; Suivre vos commandes depuis votre espace client
+            &#8226; Track orders from your customer account
             <br />
-            &#8226; Telecharger vos recus
+            &#8226; Download your receipts
           </Text>
         </Section>
 
@@ -115,10 +115,10 @@ export const WelcomeEmail = ({ userName }: WelcomeEmailProps) => (
           }}
         >
           <Text style={{ margin: 0 }}>
-            Merci de faire confiance a NEW OPTION TECH.
+            Thank you for choosing NEW OPTION TECH.
           </Text>
           <Text style={{ margin: "8px 0 0" }}>
-            Cet email a ete envoye automatiquement. Merci de ne pas y repondre.
+            This email was sent automatically. Please do not reply.
           </Text>
         </Section>
       </Container>

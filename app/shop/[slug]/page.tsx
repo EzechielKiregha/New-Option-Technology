@@ -13,7 +13,7 @@ import { ProductImageCarousel } from "@/components/product-image-carousel";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = await prisma.product.findUnique({ where: { slug }, select: { name: true, description: true, images: true, slug: true } });
-  if (!product) return { title: "Produit introuvable | NEW OPTION TECH" };
+  if (!product) return { title: "Product not found | NEW OPTION TECH" };
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
@@ -73,15 +73,15 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <div className="mt-6 rounded-2xl border bg-white p-5 shadow-sm dark:bg-zinc-900">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium">Stock disponible</p>
-                <p className="mt-1 text-sm text-zinc-500">{product.stock} pièce{product.stock !== 1 ? "s" : ""} en stock</p>
+                <p className="font-medium">Available stock</p>
+                <p className="mt-1 text-sm text-zinc-500">{product.stock} {product.stock !== 1 ? "units" : "unit"} in stock</p>
               </div>
               {outOfStock ? (
-                <Badge variant="destructive">Rupture</Badge>
+                <Badge variant="destructive">Out of stock</Badge>
               ) : product.stock <= 5 ? (
-                <Badge variant="warning">Stock faible</Badge>
+                <Badge variant="warning">Low stock</Badge>
               ) : (
-                <Badge variant="success">En stock</Badge>
+                <Badge variant="success">In stock</Badge>
               )}
             </div>
           </div>
@@ -99,7 +99,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           />
           <Button asChild variant="outline" size="lg" className="mt-3 w-fit">
             <a href={shareHref} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 size-4" />Partager sur WhatsApp
+              <MessageCircle className="mr-2 size-4" />Share on WhatsApp
             </a>
           </Button>
         </div>

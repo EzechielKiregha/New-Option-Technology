@@ -26,10 +26,10 @@ import { money } from "@/lib/numbers";
 import { toast } from "@/hooks/use-toast";
 
 const checkoutFormSchema = z.object({
-  fullName: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
-  phone: z.string().min(6, "Numéro de téléphone invalide"),
-  address: z.string().min(6, "Adresse trop courte"),
-  email: z.string().email("Email invalide").optional().or(z.literal("")),
+  fullName: z.string().min(2, "Name must be at least 2 characters long."),
+  phone: z.string().min(6, "Enter a valid phone number."),
+  address: z.string().min(6, "Address must be at least 6 characters long."),
+  email: z.string().email("Enter a valid email address.").optional().or(z.literal("")),
 });
 
 type CheckoutForm = z.infer<typeof checkoutFormSchema>;
@@ -106,14 +106,14 @@ export default function CheckoutPage() {
       setSuccess(true);
       clearCart();
       toast({
-        title: "Commande créée",
+        title: "Order created",
         description: `N° ${order.orderNumber}`,
         variant: "default",
       });
     } catch {
       toast({
-        title: "Erreur",
-        description: "Impossible de créer la commande. Veuillez réessayer.",
+        title: "Error",
+        description: "Unable to create the order. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -132,7 +132,7 @@ export default function CheckoutPage() {
       )
       .join("\n");
 
-    const message = `Bonjour NEW OPTION TECH,\n\nJe confirme ma commande *${orderNumber}*.\n\n*Nom:* ${orderDetails.fullName}\n*Téléphone:* ${orderDetails.phone}\n*Adresse:* ${orderDetails.address}\n\n*Articles:*\n${itemsList}\n\n*Total: ${money(orderDetails.total)}*\n\nMerci !`;
+    const message = `Hello NEW OPTION TECH,\n\nI am confirming my order *${orderNumber}*.\n\n*Name:* ${orderDetails.fullName}\n*Phone:* ${orderDetails.phone}\n*Address:* ${orderDetails.address}\n\n*Items:*\n${itemsList}\n\n*Total: ${money(orderDetails.total)}*\n\nThank you!`;
 
     return `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(message)}`;
   };
@@ -144,11 +144,11 @@ export default function CheckoutPage() {
         <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
           <EmptyState
             icon={ShoppingBag}
-            title="Votre panier est vide"
-            description="Ajoutez des articles avant de passer commande."
+            title="Your cart is empty"
+            description="Add products to your cart before checking out."
           >
             <Button asChild>
-              <Link href="/shop">Voir la boutique</Link>
+              <Link href="/shop">Browse the shop</Link>
             </Button>
           </EmptyState>
         </div>
@@ -165,17 +165,17 @@ export default function CheckoutPage() {
             <CheckCircle className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
           </div>
           <h1 className="text-3xl font-bold font-display">
-            Commande enregistrée !
+            Order placed!
           </h1>
           <p className="mt-3 text-zinc-500 dark:text-zinc-400">
-            Votre commande{" "}
+            Your order{" "}
             <span className="font-semibold text-zinc-900 dark:text-zinc-50">
               {orderNumber}
             </span>{" "}
-            a été enregistrée.
+            has been placed.
           </p>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-            Commande sera confirmée via WhatsApp
+            Your order will be confirmed via WhatsApp.
           </p>
 
           {/* WhatsApp Confirmation Button */}
@@ -191,17 +191,17 @@ export default function CheckoutPage() {
                 rel="noopener noreferrer"
               >
                 <MessageCircle className="h-5 w-5" />
-                Confirmer via WhatsApp
+                Confirm via WhatsApp
               </a>
             </Button>
           </div>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Button asChild variant="outline">
-              <Link href="/shop">Continuer mes achats</Link>
+              <Link href="/shop">Continue shopping</Link>
             </Button>
             <Button variant="ghost" asChild>
-              <Link href="/customer/orders">Mes commandes</Link>
+              <Link href="/customer/orders">My orders</Link>
             </Button>
           </div>
         </div>
@@ -216,20 +216,20 @@ export default function CheckoutPage() {
         <Button variant="ghost" size="sm" asChild className="mb-4">
           <Link href="/cart">
             <ArrowLeft className="mr-1 h-4 w-4" />
-            Retour au panier
+              Back to cart
           </Link>
         </Button>
         <h1 className="text-3xl font-semibold tracking-tight font-display">
-          Finaliser la commande
+          Complete your order
         </h1>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Paiement invité — pas de compte requis
+          Guest checkout — no account required
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
           <Card>
             <CardHeader>
-              <CardTitle>Informations de livraison</CardTitle>
+              <CardTitle>Delivery information</CardTitle>
             </CardHeader>
             <CardContent>
               <form
@@ -238,7 +238,7 @@ export default function CheckoutPage() {
                 className="space-y-4"
               >
                 <div className="space-y-2">
-                  <Label htmlFor="fullName">Nom complet</Label>
+                  <Label htmlFor="fullName">Full name</Label>
                   <Input
                     id="fullName"
                     {...register("fullName")}
@@ -251,7 +251,7 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Téléphone</Label>
+                  <Label htmlFor="phone">Phone</Label>
                   <Input
                     id="phone"
                     type="tel"
@@ -265,12 +265,12 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="address">Adresse</Label>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">Vos coordonnées sont préremplies. Saisissez une nouvelle adresse de livraison pour cette commande.</p>
+                  <Label htmlFor="address">Delivery address</Label>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">Your details are prefilled. Enter a delivery address for this order.</p>
                   <Input
                     id="address"
                     {...register("address")}
-                    placeholder="Adresse de livraison, ville, pays"
+                    placeholder="Street address, city, district"
                   />
                   {errors.address && (
                     <p className="text-xs text-red-500">
@@ -279,12 +279,12 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email (optionnel)</Label>
+                  <Label htmlFor="email">Email (optional)</Label>
                   <Input
                     id="email"
                     type="email"
                     {...register("email")}
-                    placeholder="email@exemple.com"
+                    placeholder="email@example.com"
                   />
                   {errors.email && (
                     <p className="text-xs text-red-500">
@@ -298,7 +298,7 @@ export default function CheckoutPage() {
 
           <div className="space-y-4">
             <Card className="p-5">
-              <h3 className="font-semibold">Votre commande</h3>
+              <h3 className="font-semibold">Your order</h3>
               <div className="mt-4 space-y-3 text-sm">
                 {items.map((item) => (
                   <div key={item.productId} className="flex justify-between">
@@ -323,11 +323,11 @@ export default function CheckoutPage() {
               disabled={loading}
             >
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Confirmer la commande
+              Place order
             </Button>
             <p className="text-center text-xs text-zinc-500">
               <MessageCircle className="inline h-3.5 w-3.5 mr-1" />
-              La commande sera confirmée via WhatsApp
+              We’ll confirm your order via WhatsApp.
             </p>
           </div>
         </div>
