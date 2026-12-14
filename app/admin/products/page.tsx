@@ -149,8 +149,8 @@ export default function ProductsPage() {
   async function onSubmit(values: ProductFormValues) {
     try {
       setIsUploading(true);
-      const blobToken = `${process.env.BLOB_READ_WRITE_TOKEN}`;
-      const blobStoreId = `${process.env.BLOB_STORE_ID}`;
+      const blobToken = `${process.env.NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN}`;
+      const blobStoreId = `${process.env.NEXT_PUBLIC_BLOB_STORE_ID}`;
 
       console.log({ blobStoreId, blobToken });
 
@@ -158,7 +158,7 @@ export default function ProductsPage() {
         imageFiles.map(async (f) => {
           if (typeof f === "string") return f;
           if (!blobToken)
-            throw new Error("BLOB_READ_WRITE_TOKEN is missing.");
+            throw new Error("NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN is missing.");
           const blob = await put(
             `NewOptionTech/products/images/${Date.now()}-${f.name}`,
             f,
