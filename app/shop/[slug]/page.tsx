@@ -48,8 +48,25 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? (host ? protocol + "://" + host : "http://localhost:3000");
   const productUrl = new URL("/shop/" + product.slug, origin).toString();
-  const shareHref = "https://wa.me/?text=" + encodeURIComponent(product.name + " — " + money(price) + "\n" + product.description + "\n" + productUrl);
+  const cleanDescription =
+    product.description?.replace(/\s+/g, " ").trim() || "";
+  const shortDescription =
+    cleanDescription.length > 110
+      ? `${cleanDescription.slice(0, 110).trim()}...`
+      : cleanDescription;
 
+  const shareMessage = [
+    `*${product.name}* — ${money(price)}`,
+    shortDescription,
+    productUrl,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const shareHref =
+    "https://wa.me/?text=" +
+    encodeURIComponent(shareMessage);
+  
   return (
     <main>
       <PublicHeader />

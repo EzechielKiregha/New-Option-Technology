@@ -21,9 +21,29 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const handleShare = (event: React.MouseEvent) => {
     event.preventDefault();
-    const url = window.location.origin + "/shop/" + product.slug;
-    const message = product.name + " — " + money(product.price) + "\n" + product.description + "\n" + url;
-    window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+    const url = `${window.location.origin}/shop/${product.slug}`;
+
+    // Clean up line breaks and truncate to 110 characters
+    const cleanDescription =
+      product.description?.replace(/\s+/g, " ").trim() || "";
+    const shortDescription =
+      cleanDescription.length > 110
+        ? `${cleanDescription.slice(0, 110).trim()}...`
+        : cleanDescription;
+
+    const message = [
+      `*${product.name}* — ${money(product.price)}`,
+      shortDescription,
+      url,
+    ]
+      .filter(Boolean) // Skips the description line if it's empty
+      .join("\n");
+
+    window.open(
+      "https://wa.me/?text=" + encodeURIComponent(message),
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
 
   const handleAddToCart = () => {
